@@ -1,0 +1,63 @@
+
+BBCA.JK
+BBRI.JK
+BMRI.JK
+BBNI.JK
+BCA.JK
+TLKM.JK
+ASII.JK
+UNVR.JK
+ICBP.JK
+INDF.JK
+ANTM.JK
+MDKA.JK
+ADRO.JK
+PTBA.JK
+ITMG.JK
+HRUM.JK
+AMMN.JK
+BRPT.JK
+TPIA.JK
+MEDC.JK
+PGAS.JK
+AKRA.JK
+EXCL.JK
+ISAT.JK
+GOTO.JK
+BUKA.JK
+CPIN.JK
+JPFA.JK
+MAPI.JK
+ACES.JK
+ERAA.JK
+AMRT.JK
+ARTO.JK
+BBTN.JK
+BSI.JK
+BNGA.JK
+NISP.JK
+SIDO.JK
+KLBF.JK
+MIKA.JK
+HEAL.JK
+SMGR.JK
+INTP.JK
+PANI.JK
+BSDE.JK
+CTRA.JK
+PWON.JK
+SMRA.JK
+SSIA.JK
+```
+<caption>Ini daftar awal untuk uji coba, bukan seluruh saham BEI. Daftar lengkap akan kita otomatisasi setelah file scanner utama dibuat.</caption>
+
+### 3. Simpan file (Commit)
+
+Setelah nama dan isi sudah dimasukkan:
+
+1. Klik tombol hijau **Commit changes...** di kanan atas.
+2. Akan muncul kotak konfirmasi.
+3. Isi pesan commit, biarkan default atau tulis `Add initial ticker list`.
+4. Pastikan pilihan **Commit directly to the main branch** terpilih.
+5. Klik **Commit changes** untuk menyimpan.
+
