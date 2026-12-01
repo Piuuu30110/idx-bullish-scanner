@@ -1,0 +1,11 @@
+{
+  "updated_at": null,
+  "market_data_date": null,
+  "total_tickers": 0,
+  "successful": 0,
+  "failed": 0,
+  "strong_bullish": 0,
+  "late_signal": 0,
+  "results": [],
+  "errors": []
+}
