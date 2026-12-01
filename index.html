@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark}body{margin:0}</style></head><body>
+<title>IDX Bullish Scanner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: terminal gelap, satu kolom penuh; ringkasan di atas, tabel di tengah, detail sebagai panel samping. */
+:root {
+  --bg: #0b0e12; --panel: #11161c; --panel2: #161c23; --line: #232b35; --text: #d9e0e8; --dim: #7f8b99;
+  --amber: #ffb000; --up: #2fd283; --down: #ff5c63; --cyan: #4cc9f0; --violet: #b69cf5; --warn: #ffb000;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body.lock { overflow: hidden; }
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.up { color: var(--up); } .down { color: var(--down); } .warn { color: var(--warn); } .dim { color: var(--dim); }
+button, select, input { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible, .row:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-block: 20px 14px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font: 600 22px/1.1 var(--mono); letter-spacing: .12em; color: var(--amber); text-wrap: balance; }
+.sub { color: var(--dim); font-size: 13px; margin-top: 4px; }
+.hmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.kv { display: flex; flex-direction: column; gap: 1px; font-family: var(--mono); }
+.kv > span:first-child { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.kv > span:last-child { font-size: 13px; }
+.btn { background: var(--amber); color: #1a1200; border: 0; padding: 9px 16px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 3px; }
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover:not(:disabled) { border-color: var(--dim); filter: none; }
+
+/* data */
+.banner { border: 1px solid var(--line); border-left-width: 3px; background: var(--panel); padding: 10px 14px; font-size: 13px; }
+.banner.warn { border-left-color: var(--warn); } .banner.ok { border-left-color: var(--up); }
+.dataRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: stretch; }
+.drop { border: 1px dashed var(--line); background: var(--panel); padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-radius: 3px; }
+.drop.over { border-color: var(--amber); background: var(--panel2); }
+.drop p { margin: 0; color: var(--dim); font-size: 13px; flex: 1 1 240px; min-width: 0; }
+.drop label.btn { display: inline-block; }
+.drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop label:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
+details.guide { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; }
+details.guide summary { padding: 10px 14px; cursor: pointer; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.guideBody { padding: 4px 14px 16px; display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+.guideBody ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.guideBody code { font-family: var(--mono); font-size: 12px; background: var(--panel2); padding: 1px 5px; border-radius: 2px; }
+pre#pyscript { margin: 0; padding: 12px; background: #080a0d; border: 1px solid var(--line); font: 12px/1.5 var(--mono); max-height: 320px; overflow: auto; white-space: pre; tab-size: 4; }
+.limits { margin: 0; padding-left: 18px; color: var(--dim); font-size: 13px; }
+
+/* status sumber data */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; border-radius: 3px; margin-bottom: 8px; }
+.chip { display: inline-block; font: 600 11px var(--mono); letter-spacing: .1em; padding: 2px 8px; border-radius: 2px; border: 1px solid currentColor; }
+.progress { margin-bottom: 8px; font: 12px var(--mono); color: var(--dim); display: flex; flex-direction: column; gap: 5px; }
+.progress[hidden] { display: none; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .15s linear; }
+.banner { margin-bottom: 8px; }
+.banner.err { border-left-color: var(--down); }
+.banner details { margin-top: 6px; } .banner summary { cursor: pointer; color: var(--amber); }
+.banner ul.limits { max-height: 180px; overflow: auto; margin-top: 6px; }
+/* overview */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; min-width: 0; border-radius: 3px; }
+.tl { font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.tv { font: 600 28px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+.ts { font-size: 12px; color: var(--dim); }
+
+/* tabel */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; min-width: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 100%; }
+.tab { background: transparent; border: 1px solid transparent; padding: 6px 12px; font: 500 12px var(--mono); letter-spacing: .04em; cursor: pointer; color: var(--dim); border-radius: 3px; display: inline-flex; gap: 8px; align-items: center; }
+.tab:hover { color: var(--text); }
+.tab.on { color: var(--amber); border-color: var(--amber); background: var(--panel2); }
+.tab .n { font-variant-numeric: tabular-nums; color: var(--text); opacity: .8; }
+.field { background: var(--bg); border: 1px solid var(--line); padding: 7px 10px; border-radius: 3px; min-width: 0; font-size: 13px; }
+#q { flex: 1 1 180px; max-width: 280px; font-family: var(--mono); text-transform: uppercase; }
+#q::placeholder { text-transform: none; color: var(--dim); }
+.spacer { flex: 1 1 0; }
+#count { font: 12px var(--mono); color: var(--dim); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 880px; }
+th { position: sticky; top: 0; text-align: right; font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 9px 10px; border-bottom: 1px solid var(--line); background: var(--panel); white-space: nowrap; }
+th:nth-child(2), th:nth-child(9) { text-align: left; }
+td { padding: 8px 10px; border-bottom: 1px solid #1a2129; white-space: nowrap; }
+td.num { text-align: right; font-family: var(--mono); font-size: 13px; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--panel2); }
+td.tk { min-width: 130px; }
+td.tk .code, td.tk .nm { display: block; }
+.code { font: 600 14px var(--mono); letter-spacing: .04em; } .code.lg { font-size: 22px; color: var(--amber); }
+.nm { font-size: 11px; color: var(--dim); max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.sub { display: block; }
+td .sub { font-size: 10px; text-align: right; }
+td.why { white-space: normal; min-width: 260px; max-width: 360px; }
+.wtxt { display: block; font-size: 12px; color: var(--dim); margin-top: 3px; }
+td.empty { text-align: center; color: var(--dim); padding: 36px 16px; white-space: normal; }
+i.d { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 4px; vertical-align: 1px; }
+i.d.up { background: var(--up); } i.d.down { background: var(--down); }
+.pill { display: inline-block; font: 600 10px var(--mono); letter-spacing: .08em; padding: 3px 8px; border-radius: 2px; white-space: nowrap; }
+.pill.strong { background: rgba(47, 210, 131, .16); color: var(--up); border: 1px solid rgba(47, 210, 131, .5); }
+.pill.late { background: rgba(255, 176, 0, .12); color: var(--amber); border: 1px solid rgba(255, 176, 0, .45); }
+.pill.near { background: rgba(76, 201, 240, .1); color: var(--cyan); border: 1px solid rgba(76, 201, 240, .4); }
+.pill.fail { background: rgba(255, 92, 99, .1); color: var(--down); border: 1px solid rgba(255, 92, 99, .4); }
+.score { display: inline-flex; align-items: center; gap: 8px; }
+.score b { display: block; height: 6px; background: var(--amber); max-width: 60px; border-radius: 1px; min-width: 1px; }
+.score em { font-style: normal; width: 24px; text-align: right; }
+.star { background: none; border: 0; cursor: pointer; font-size: 16px; color: var(--dim); padding: 2px 6px; }
+.star.on { color: var(--amber); }
+
+/* detail */
+#detail { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; }
+#detail[hidden] { display: none; }
+.scrim { position: absolute; inset: 0; background: rgba(2, 4, 6, .65); }
+.sheet { position: relative; width: min(860px, 100%); height: 100%; overflow-y: auto; background: var(--bg); border-left: 1px solid var(--line); padding: 16px max(16px, env(safe-area-inset-right, 0px)) 32px 16px; padding-top: max(16px, env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.dhead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.dhead h2 { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.close { background: transparent; border: 1px solid var(--line); width: 34px; height: 34px; cursor: pointer; border-radius: 3px; font-size: 18px; line-height: 1; flex: none; }
+.close:hover { border-color: var(--dim); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.st { background: var(--panel); border: 1px solid var(--line); padding: 8px 10px; border-radius: 3px; }
+.sv { font: 500 15px var(--mono); }
+.chartbox { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; }
+#chart { display: block; width: 100%; }
+#tip { position: absolute; top: 28px; background: rgba(8, 10, 13, .94); border: 1px solid var(--line); padding: 6px 8px; font: 11px/1.45 var(--mono); pointer-events: none; z-index: 2; width: 190px; white-space: normal; }
+ul.crit { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+ul.crit li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; background: var(--panel); align-items: baseline; }
+.pf { font: 600 11px var(--mono); letter-spacing: .06em; }
+.cv { grid-column: 2; font: 12px var(--mono); }
+.note { color: var(--dim); font-size: 12px; margin: 0; }
+h3 { margin: 0; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); background: var(--panel2); border: 1px solid var(--amber); padding: 9px 14px; z-index: 80; max-width: calc(100% - 32px); font-size: 13px; }
+#toast[hidden], #tip[hidden], #csvfallback[hidden] { display: none; }
+#csvfallback { padding: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+#csvtext { width: 100%; height: 120px; background: var(--bg); border: 1px solid var(--line); font: 11px var(--mono); }
+footer { color: var(--dim); font-size: 12px; }
+@media (max-width: 640px) { h1 { font-size: 18px; } .dataRow { grid-template-columns: minmax(0, 1fr); } .tv { font-size: 24px; } }
+@media (prefers-reduced-motion: no-preference) { .tab, .btn { transition: border-color .15s, filter .15s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>IDX BULLISH SCANNER</h1>
+      <div class="sub">Indonesia Stock Market Technical Scanner</div>
+    </div>
+    <div class="hmeta">
+      <div class="kv"><span>Refresh terakhir</span><span id="stamp">—</span></div>
+      <div class="kv"><span>market_data_date</span><span id="lastcandle">—</span></div>
+      <button class="btn" id="scanbtn">Refresh data</button>
+    </div>
+  </header>
+
+  <div id="datastatus"></div>
+  <div class="dataRow">
+    <div class="drop" id="drop">
+      <p>Cadangan manual: bila fetch otomatis gagal, muat salinan <code>results.json</code> dari komputer Anda. Data manual hilang saat halaman dimuat ulang.</p>
+      <label class="btn ghost" for="file">Muat manual</label>
+      <input id="file" type="file" accept=".json,application/json">
+    </div>
+  </div>
+
+  <details class="guide" id="guide">
+    <summary>Kenapa fetch gagal di Artifact, dan cara membuatnya live</summary>
+    <div class="guideBody">
+      <p class="note">Dashboard membaca <code>results.json</code> hasil scanner Python Anda (GitHub Actions) dan hanya menampilkan isinya. Indikator tidak dihitung ulang di sini.</p>
+      <h3>Batasan Artifact</h3>
+      <ul class="limits">
+        <li>Artifact berjalan dengan kebijakan keamanan (CSP) yang memblokir panggilan fetch ke situs lain, termasuk <code>raw.githubusercontent.com</code>. Di dalam Artifact, status akan FAILED walau file Anda tersedia dan benar.</li>
+        <li>Solusi gratis tanpa API key: buka halaman yang sama dari GitHub Pages milik repo Anda. Di sana fetch ke GitHub raw diizinkan, dan halaman membaca data terbaru tiap dibuka dan tiap tombol Refresh data ditekan.</li>
+      </ul>
+      <h3>Langkah GitHub Pages</h3>
+      <ol>
+        <li>Taruh <code>index.html</code> (file yang saya kirim) di root repo <code>idx-bullish-scanner</code>, sejajar dengan <code>results.json</code>.</li>
+        <li>Settings, Pages, Source: Deploy from a branch, branch <code>main</code>, folder <code>/ (root)</code>.</li>
+        <li>Buka <code>https://piuuu30110.github.io/idx-bullish-scanner/</code> setelah build Pages selesai (beberapa menit).</li>
+      </ol>
+      <h3>Format JSON yang dikenali</h3>
+      <ul class="limits">
+        <li>Daftar saham di kunci <code>results</code>, <code>stocks</code>, <code>data</code>, atau berupa array di tingkat atas. Kolom: <code>ticker</code>/<code>symbol</code>/<code>code</code>, <code>close</code>, <code>change_pct</code>, <code>ema20</code>, <code>macd</code>, <code>signal</code>, <code>supertrend</code>, <code>status</code> (berisi "STRONG" atau "LATE").</li>
+        <li>Metadata: <code>updated_at</code>/<code>generated_at</code>/<code>timestamp</code>, <code>market_data_date</code>, <code>total_scanned</code>, <code>success</code>, <code>failed</code>.</li>
+        <li>Bila struktur berbeda, dashboard menampilkan error dengan kunci yang ditemukan dan tidak menebak. Kolom yang tidak ada ditampilkan "—".</li>
+      </ul>
+    </div>
+  </details>
+
+  <section class="tiles" id="overview" aria-label="Ringkasan pasar"></section>
+
+  <section class="panel" aria-label="Hasil screening">
+    <div class="tools">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <input class="field" id="q" type="search" placeholder="Cari ticker" aria-label="Cari ticker">
+      <select class="field" id="sort" aria-label="Urutkan">
+        <option value="status">Urut: status (Strong dulu)</option>
+        <option value="t">Urut: ticker A-Z</option>
+        <option value="chg">Urut: change % tertinggi</option>
+        <option value="chgA">Urut: change % terendah</option>
+        <option value="close">Urut: close tertinggi</option>
+      </select>
+      <span class="spacer"></span>
+      <span id="count"></span>
+      <button class="btn ghost" id="export">Ekspor CSV</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>No</th><th>Ticker</th><th>Close</th><th>Change %</th><th>EMA 20</th><th>MACD</th><th>Signal</th><th>Supertrend</th><th>Status</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="csvfallback" hidden>
+      <p class="note">Unduhan dan clipboard tidak tersedia di tampilan ini. Salin teks CSV berikut dan simpan sebagai file .csv.</p>
+      <textarea id="csvtext" readonly></textarea>
+      <div><button class="btn ghost" id="csvclose">Tutup</button></div>
+    </div>
+  </section>
+
+  <footer>Semua angka berasal dari results.json hasil scanner Python. Status "Data basi" muncul bila market_data_date lebih lama dari candle harian terakhir yang seharusnya sudah ditutup (setelah 16:15 WIB, hari bursa Senin sampai Jumat; libur bursa tidak dikenali).</footer>
+</div>
+
+<div id="toast" hidden role="status"></div>
+
+<script>
+/* ===== Dashboard hasil scan: membaca results.json dari scanner Python (GitHub Actions). Tidak menghitung ulang indikator. ===== */
+const RAW_URL = 'https://raw.githubusercontent.com/Piuuu30110/idx-bullish-scanner/refs/heads/main/results.json';
+const SOURCES = [{ name: 'GitHub raw', url: RAW_URL }, { name: 'results.json di situs ini', url: 'results.json' }];
+
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, b] of Object.entries(p)) { if (a === 'class') e.className = b; else if (a === 'text') e.textContent = b; else if (a.startsWith('on')) e.addEventListener(a.slice(2), b); else e.setAttribute(a, b); } k.flat().forEach(x => x != null && e.append(x.nodeType ? x : document.createTextNode(x))); return e; };
+const nf = (d = 0) => new Intl.NumberFormat('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+const n0 = v => nf(0).format(v);
+const fNum = (v, d = 2) => v === null || v === undefined ? '—' : nf(d).format(v);
+const fRp = v => v === null ? '—' : 'Rp ' + nf(v % 1 ? 2 : 0).format(v);
+const fPct = v => v === null ? '—' : (v > 0 ? '+' : '') + nf(2).format(v) + '%';
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const fDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}` : (s || '—'); };
+const fClock = d => d ? new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'medium' }).format(d) + ' WIB' : '—';
+const fSource = ts => { if (!ts) return '—'; if (/(Z|[+-]\d{2}:?\d{2})$/.test(ts)) { const d = new Date(ts); return isNaN(d) ? String(ts) : new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }).format(d) + ' WIB'; } return String(ts) + ' (zona waktu tidak disebutkan)'; };
+
+function wibNow(d = new Date()) {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+  const g = k => p.find(x => x.type === k).value;
+  return { date: `${g('year')}-${g('month')}-${g('day')}`, mins: +g('hour') * 60 + +g('minute') };
+}
+function expectedLatest() {
+  const w = wibNow(); let d = new Date(w.date + 'T00:00:00Z');
+  const closed = w.mins >= 16 * 60 + 15 && d.getUTCDay() >= 1 && d.getUTCDay() <= 5;
+  if (!closed) d = new Date(d - 864e5);
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d = new Date(d - 864e5);
+  return d.toISOString().slice(0, 10);
+}
+
+const STATUS = {
+  STRONG: { label: 'STRONG BULLISH SETUP', short: 'STRONG', cls: 'strong', rank: 0 },
+  LATE: { label: 'BULLISH TREND — LATE SIGNAL', short: 'LATE', cls: 'late', rank: 1 },
+  OTHER: { label: 'LAINNYA', short: 'LAINNYA', cls: 'fail', rank: 2 },
+};
+const state = { src: { status: 'idle', checkedAt: null, error: '', from: '' }, data: null, tab: 'STRONG', sort: 'status', q: '' };
+
+/* ---- adapter: mengenali beberapa variasi nama kolom, tidak mengarang nilai ---- */
+const pick = (o, names) => { if (!o || typeof o !== 'object') return undefined; for (const k of names) if (o[k] !== undefined && o[k] !== null && o[k] !== '') return o[k]; return undefined; };
+const num = v => { if (v === undefined || v === null) return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace('%', '').replace(/,/g, '')); return Number.isFinite(n) ? n : null; };
+const cnt = v => Array.isArray(v) ? v.length : num(v);
+const tkr = v => String(typeof v === 'object' && v ? (pick(v, ['ticker', 'symbol', 'code', 'kode']) || '') : v).toUpperCase().replace(/\.JK$/, '').trim();
+
+function adapt(j) {
+  if (j === null || typeof j !== 'object') throw new Error('Isi file bukan objek atau daftar JSON');
+  const scopes = Array.isArray(j) ? [{}] : [j, j.meta, j.summary, j.stats, j.metadata].filter(x => x && typeof x === 'object' && !Array.isArray(x));
+  const find = names => { for (const s of scopes) { const v = pick(s, names); if (v !== undefined) return v; } return undefined; };
+  const groupKeys = { STRONG: ['strong_bullish', 'strong_bullish_setup', 'strong', 'strong_setups'], LATE: ['late_signal', 'late_signals', 'bullish_trend_late', 'late'] };
+  const sets = { STRONG: new Set(), LATE: new Set() }, groupRecs = [];
+  if (!Array.isArray(j)) for (const [st, keys] of Object.entries(groupKeys)) for (const k of keys) if (Array.isArray(j[k])) { j[k].forEach(x => { sets[st].add(tkr(x)); if (x && typeof x === 'object') groupRecs.push({ ...x, __status: st }); }); break; }
+  let recs = null;
+  if (Array.isArray(j)) recs = j;
+  else {
+    for (const k of ['results', 'all_results', 'stocks', 'data', 'items', 'tickers', 'scan_results']) if (Array.isArray(j[k])) { recs = j[k]; break; }
+    if (!recs) for (const k of ['results', 'all_results', 'stocks', 'data']) if (j[k] && typeof j[k] === 'object' && !Array.isArray(j[k])) { recs = Object.entries(j[k]).map(([t, v]) => ({ ticker: t, ...(v || {}) })); break; }
+    if (!recs && groupRecs.length) recs = groupRecs;
+  }
+  if (!recs || !recs.length) {
+    const keys = Array.isArray(j) ? '(daftar kosong)' : Object.keys(j).join(', ');
+    throw Object.assign(new Error(`Struktur JSON tidak dikenali: tidak ditemukan daftar hasil saham. Kunci tingkat atas di file: ${keys || '(kosong)'}`), { schema: true });
+  }
+  const rows = [];
+  for (const r of recs) {
+    if (!r || typeof r !== 'object') continue;
+    const t = tkr(r); if (!t) continue;
+    const rawS = pick(r, ['status', 'signal_status', 'category', 'setup', 'classification', 'label']);
+    let st = null; const u = rawS === undefined ? '' : String(rawS).toUpperCase();
+    if (/STRONG/.test(u)) st = 'STRONG'; else if (/LATE/.test(u)) st = 'LATE';
+    else if (r.__status) st = r.__status;
+    else if (r.strong_bullish === true) st = 'STRONG'; else if (r.late_signal === true) st = 'LATE';
+    else if (sets.STRONG.has(t)) st = 'STRONG'; else if (sets.LATE.has(t)) st = 'LATE';
+    rows.push({
+      t, name: pick(r, ['name', 'nama', 'company']) || '',
+      close: num(pick(r, ['close', 'last_close', 'price', 'last_price', 'harga'])),
+      chg: num(pick(r, ['change_pct', 'change_percent', 'pct_change', 'change_%', 'chg_pct', 'change'])),
+      ema: num(pick(r, ['ema20', 'ema_20', 'ema'])),
+      macd: num(pick(r, ['macd', 'macd_line'])),
+      sig: num(pick(r, ['signal', 'macd_signal', 'signal_line'])),
+      st: num(pick(r, ['supertrend', 'supertrend_value', 'supertrend_line'])),
+      status: st || 'OTHER', label: rawS !== undefined ? String(rawS) : '',
+    });
+  }
+  if (!rows.length) throw Object.assign(new Error('Daftar hasil ada tetapi tidak ada record dengan kode saham (ticker/symbol/code)'), { schema: true });
+  const cols = [['close', 'close'], ['chg', 'change %'], ['ema', 'EMA 20'], ['macd', 'MACD'], ['sig', 'Signal'], ['st', 'Supertrend']];
+  const missing = cols.filter(([k]) => rows.every(r => r[k] === null)).map(c => c[1]);
+  const strongN = rows.filter(r => r.status === 'STRONG').length, lateN = rows.filter(r => r.status === 'LATE').length;
+  const failedRaw = find(['failed', 'failed_count', 'total_failed', 'failures', 'errors', 'fail', 'failed_tickers']);
+  const okRaw = find(['success', 'successful', 'success_count', 'analyzed', 'scanned_ok', 'ok', 'successful_count']);
+  const totRaw = find(['total_scanned', 'total', 'total_tickers', 'scanned', 'total_stocks', 'tickers_total']);
+  const sRaw = find(['strong_bullish_count', 'strong_count', 'n_strong']) ?? (Array.isArray(j) ? undefined : j.strong_bullish), lRaw = find(['late_signal_count', 'late_count', 'n_late']) ?? (Array.isArray(j) ? undefined : j.late_signal);
+  const stat = (given, fallback) => given !== null && given !== undefined ? { v: given, derived: false } : { v: fallback, derived: fallback !== null };
+  return {
+    rows, missing,
+    updated: find(['updated_at', 'generated_at', 'timestamp', 'last_updated', 'scan_time', 'scanned_at', 'run_at', 'update_time']),
+    marketDate: find(['market_data_date', 'last_market_date', 'data_date', 'last_candle_date', 'latest_date', 'as_of']),
+    source: find(['source', 'data_source', 'provider']),
+    total: stat(cnt(totRaw), null), ok: stat(cnt(okRaw), null), failed: stat(cnt(failedRaw), null),
+    strong: stat(Array.isArray(sRaw) || typeof sRaw === 'number' || typeof sRaw === 'string' ? cnt(sRaw) : null, strongN),
+    late: stat(Array.isArray(lRaw) || typeof lRaw === 'number' || typeof lRaw === 'string' ? cnt(lRaw) : null, lateN),
+    listed: rows.length, listedStrong: strongN, listedLate: lateN,
+  };
+}
+
+/* ---- pengambilan data ---- */
+async function fetchOne(url) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', signal: ctl.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const txt = await r.text();
+    try { return JSON.parse(txt); } catch (e) { throw new Error('isi bukan JSON valid'); }
+  } catch (e) {
+    throw e.name === 'AbortError' ? new Error('waktu habis (30 detik)') : e.message === 'Failed to fetch' ? new Error('koneksi gagal atau diblokir browser/CSP') : e;
+  } finally { clearTimeout(to); }
+}
+async function fetchData() {
+  if (state.src.status === 'loading') return;
+  state.src = { ...state.src, status: 'loading', error: '' }; render();
+  const errs = [];
+  for (const s of SOURCES) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const json = await fetchOne(s.url);
+        state.data = adapt(json);
+        state.src = { status: 'ok', checkedAt: new Date(), error: '', from: s.name };
+        render(); return;
+      } catch (e) {
+        if (e.schema) { errs.push(`${s.name}: ${e.message}`); attempt = 9; break; }
+        if (/HTTP 4\d\d/.test(e.message)) { errs.push(`${s.name}: ${e.message}`); break; }
+        if (attempt === 1) errs.push(`${s.name}: ${e.message}`); else await new Promise(r => setTimeout(r, 1200));
+      }
+    }
+  }
+  state.data = null;
+  state.src = { status: 'failed', checkedAt: new Date(), error: errs.join(' | '), from: '' };
+  render();
+}
+async function ingest(files) {
+  const f = files[0]; if (!f) return;
+  try { state.data = adapt(JSON.parse(await f.text())); state.src = { status: 'manual', checkedAt: new Date(), error: '', from: f.name }; render(); toast(`${f.name} dimuat.`); }
+  catch (e) { toast('Gagal membaca file: ' + e.message); }
+}
+
+/* ---- tampilan ---- */
+const behind = () => state.data && state.data.marketDate && String(state.data.marketDate).slice(0, 10) < expectedLatest();
+
+function render() { renderHeader(); renderStatus(); renderOverview(); renderTabs(); renderTable(); }
+
+function renderHeader() {
+  const d = state.data, s = state.src;
+  $('#stamp').textContent = fClock(s.checkedAt);
+  $('#lastcandle').textContent = d && d.marketDate ? fDate(String(d.marketDate)) : '—';
+  $('#scanbtn').disabled = s.status === 'loading';
+  $('#scanbtn').textContent = s.status === 'loading' ? 'Memuat...' : 'Refresh data';
+}
+
+function renderStatus() {
+  const box = $('#datastatus'), s = state.src, d = state.data;
+  box.replaceChildren();
+  const chip = s.status === 'ok' ? ['CONNECTED', 'up'] : s.status === 'manual' ? ['MANUAL', 'warn'] : s.status === 'failed' ? ['FAILED', 'down'] : ['MEMUAT', 'dim'];
+  const items = [
+    ['Sumber data', el('span', { class: 'chip ' + chip[1], text: chip[0] })],
+    ['market_data_date', d ? (d.marketDate ? fDate(String(d.marketDate)) : 'tidak ada di JSON') : '—'],
+    ['Timestamp update scanner', d ? fSource(d.updated) : '—'],
+    ['Diambil dari', d ? (s.from || '—') : '—'],
+  ];
+  box.append(el('div', { class: 'strip' }, ...items.map(([l, v]) => el('div', { class: 'kv' }, el('span', { text: l }), el('span', {}, v)))));
+  if (s.status === 'loading') box.append(el('div', { class: 'progress' }, el('span', { text: 'Mengambil results.json...' }), el('div', { class: 'bar' }, el('i', { style: 'width:40%' }))));
+  if (s.status === 'failed') {
+    box.append(el('div', { class: 'banner err' }, el('strong', { text: 'Data gagal diambil. ' }), `${s.error}. Tidak ada hasil yang ditampilkan karena tidak ada data valid yang berhasil dimuat. Lihat panel "Kenapa fetch gagal di Artifact" di bawah.`));
+    return;
+  }
+  if (!d) return;
+  if (s.status === 'manual') box.append(el('div', { class: 'banner warn' }, el('strong', { text: 'Data dimuat manual dari file. ' }), 'Ini bukan pengambilan otomatis dan hilang saat halaman dimuat ulang.'));
+  if (!d.marketDate) box.append(el('div', { class: 'banner warn' }, el('strong', { text: 'Kebasian data tidak bisa diperiksa. ' }), 'results.json tidak memuat market_data_date.'));
+  else if (behind()) box.append(el('div', { class: 'banner warn' }, el('strong', { text: 'Data basi (stale). ' }), `Candle pasar terakhir di JSON: ${fDate(String(d.marketDate))}, sedangkan candle yang seharusnya sudah tersedia: ${fDate(expectedLatest())}. Bisa karena workflow belum berjalan, sumber terlambat, atau hari libur bursa. Hasil di bawah adalah per ${fDate(String(d.marketDate))}.`));
+  if (d.missing.length) box.append(el('div', { class: 'banner warn' }, el('strong', { text: 'Kolom tidak ditemukan di JSON: ' }), d.missing.join(', ') + '. Kolom itu ditampilkan "—", bukan diisi nilai lain.'));
+  if (d.total.v !== null && d.total.v !== d.listed) box.append(el('div', { class: 'banner ok' }, `JSON memuat ${n0(d.listed)} baris hasil dari ${n0(d.total.v)} saham yang dipindai.`));
+}
+
+function renderOverview() {
+  const d = state.data;
+  const tile = (label, st, cls = '') => {
+    const val = !d || st.v === null || st.v === undefined ? '—' : n0(st.v);
+    const sub = !d ? '' : st.v === null || st.v === undefined ? 'tidak ada di JSON' : st.derived ? 'dihitung dari daftar hasil di JSON' : 'dari JSON';
+    return el('div', { class: 'tile' }, el('div', { class: 'tl', text: label }), el('div', { class: 'tv ' + cls, text: val }), el('div', { class: 'ts', text: sub }));
+  };
+  $('#overview').replaceChildren(
+    tile('Total saham dipindai', d ? d.total : { v: null }), tile('Berhasil', d ? d.ok : { v: null }, 'up'), tile('Gagal', d ? d.failed : { v: null }, d && d.failed.v > 0 ? 'down' : ''),
+    tile('Strong Bullish', d ? d.strong : { v: null }, 'up'), tile('Late Signal', d ? d.late : { v: null }, 'warn'));
+}
+
+const TABS = [['STRONG', 'Strong Bullish'], ['LATE', 'Late Signal'], ['ALL', 'All Results']];
+function inTab(r, k) { return k === 'ALL' ? true : r.status === k; }
+function renderTabs() {
+  const rows = state.data ? state.data.rows : [];
+  $('#tabs').replaceChildren(...TABS.map(([k, l]) => el('button', { class: 'tab' + (state.tab === k ? ' on' : ''), role: 'tab', 'aria-selected': state.tab === k, onclick: () => { state.tab = k; renderTabs(); renderTable(); } }, l, el('span', { class: 'n', text: n0(rows.filter(r => inTab(r, k)).length) }))));
+}
+
+const cmpNull = (a, b, dir) => (a === null) - (b === null) || (a === null ? 0 : (b - a) * dir);
+const SORTS = {
+  status: (a, b) => STATUS[a.status].rank - STATUS[b.status].rank || a.t.localeCompare(b.t),
+  t: (a, b) => a.t.localeCompare(b.t),
+  chg: (a, b) => cmpNull(a.chg, b.chg, 1), chgA: (a, b) => cmpNull(a.chg, b.chg, -1),
+  close: (a, b) => cmpNull(a.close, b.close, 1),
+};
+function visibleRows() {
+  if (!state.data) return [];
+  let r = state.data.rows.filter(x => inTab(x, state.tab));
+  if (state.q) r = r.filter(x => x.t.includes(state.q.toUpperCase()) || x.name.toUpperCase().includes(state.q.toUpperCase()));
+  return r.sort(SORTS[state.sort]);
+}
+function renderTable() {
+  const body = $('#tbody'), rows = visibleRows();
+  $('#count').textContent = n0(rows.length) + ' saham';
+  body.replaceChildren();
+  if (!rows.length) {
+    const s = state.src.status;
+    const msg = s === 'loading' ? 'Memuat data...' : !state.data ? 'Belum ada data. Hasil hanya ditampilkan dari results.json yang berhasil dimuat.' : state.tab === 'STRONG' ? 'Tidak ada saham Strong Bullish pada data terakhir. Itu hasil yang valid dari scanner.' : 'Tidak ada saham pada daftar ini.';
+    body.append(el('tr', {}, el('td', { colspan: 9, class: 'empty', text: msg })));
+    return;
+  }
+  rows.forEach((r, i) => {
+    const st = STATUS[r.status];
+    body.append(el('tr', { class: 'row' },
+      el('td', { class: 'num dim', text: i + 1 }),
+      el('td', { class: 'tk' }, el('span', { class: 'code', text: r.t }), el('span', { class: 'nm', text: r.name })),
+      el('td', { class: 'num', text: fRp(r.close) }),
+      el('td', { class: 'num ' + (r.chg === null ? 'dim' : r.chg >= 0 ? 'up' : 'down'), text: fPct(r.chg) }),
+      el('td', { class: 'num', text: fNum(r.ema) }),
+      el('td', { class: 'num', text: fNum(r.macd) }),
+      el('td', { class: 'num', text: fNum(r.sig) }),
+      el('td', { class: 'num', text: fNum(r.st) }),
+      el('td', { class: 'why' }, el('span', { class: 'pill ' + st.cls, text: r.status === 'OTHER' ? (r.label || st.short).toUpperCase().slice(0, 28) : st.short }), r.status !== 'OTHER' ? el('span', { class: 'wtxt', text: st.label }) : null)));
+  });
+}
+
+/* ---- ekspor & util ---- */
+function toCSV() {
+  const q = v => { v = String(v ?? ''); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const f = v => v === null ? '' : v;
+  return '﻿' + [['No', 'Ticker', 'Close', 'Change %', 'EMA20', 'MACD', 'Signal', 'Supertrend', 'Status'].join(','), ...visibleRows().map((r, i) => [i + 1, r.t, f(r.close), f(r.chg), f(r.ema), f(r.macd), f(r.sig), f(r.st), r.status === 'OTHER' ? r.label : STATUS[r.status].label].map(q).join(','))].join('\n');
+}
+async function exportCSV() {
+  if (!visibleRows().length) return toast('Tidak ada hasil untuk diekspor.');
+  const csv = toCSV(), name = `idx-bullish-${state.tab.toLowerCase()}-${(state.data.marketDate || 'data').toString().slice(0, 10)}.csv`;
+  if (typeof claude === 'undefined') { const u = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); const l = el('a', { href: u, download: name }); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return; }
+  try { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: csv }); toast('Ekspor siap: ' + name); return; } } catch (e) { if (e && e.code === 'declined') return; }
+  try { await navigator.clipboard.writeText(csv); toast('Unduhan tidak tersedia di tampilan ini. CSV disalin ke clipboard.'); } catch (e) { $('#csvfallback').hidden = false; $('#csvtext').value = csv; $('#csvtext').select(); }
+}
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 4200); }
+
+$('#scanbtn').addEventListener('click', () => fetchData());
+$('#file').addEventListener('change', e => { ingest([...e.target.files]); e.target.value = ''; });
+const dz = $('#drop');
+['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => ingest([...e.dataTransfer.files]));
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderTable(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; renderTable(); });
+$('#export').addEventListener('click', exportCSV);
+$('#csvclose').addEventListener('click', () => $('#csvfallback').hidden = true);
+
+(async function boot() {
+  render();
+  await fetchData();
+  const maybe = () => { if (!document.hidden && state.src.status !== 'loading' && state.src.status !== 'manual' && (state.src.status === 'failed' || behind())) fetchData(); };
+  setInterval(maybe, 15 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.src.checkedAt && Date.now() - state.src.checkedAt > 5 * 60 * 1000) maybe(); });
+})();
+
+</script>
+
+</body></html>
