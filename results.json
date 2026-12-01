@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-01T13:04:24.811641+07:00",
+  "updated_at": "2026-12-01T13:12:53.643398+07:00",
   "market_data_date": "2026-11-30",
-  "total_tickers": 58,
-  "successful": 47,
-  "failed": 11,
-  "strong_bullish": 4,
-  "late_signal": 23,
+  "total_tickers": 64,
+  "successful": 64,
+  "failed": 0,
+  "strong_bullish": 5,
+  "late_signal": 30,
   "results": [
     {
       "ticker": "AMMN",
@@ -68,6 +68,21 @@
       "status": "STRONG BULLISH SETUP"
     },
     {
+      "ticker": "AADI",
+      "date": "2026-11-30",
+      "close": 10550.0,
+      "change_pct": -0.24,
+      "ema20": 10358.56,
+      "macd": -93.6021,
+      "signal": -183.4486,
+      "supertrend": 10364.35,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
       "ticker": "INDF",
       "date": "2026-11-30",
       "close": 7200.0,
@@ -80,6 +95,21 @@
       "macd_bullish": true,
       "macd_cross_recent": true,
       "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "UNTR",
+      "date": "2026-11-30",
+      "close": 23625.0,
+      "change_pct": -0.74,
+      "ema20": 23931.9,
+      "macd": -139.7945,
+      "signal": -136.9671,
+      "supertrend": 23586.66,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
     },
     {
@@ -128,6 +158,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "INCO",
+      "date": "2026-11-30",
+      "close": 3700.0,
+      "change_pct": 5.71,
+      "ema20": 3502.45,
+      "macd": -27.025,
+      "signal": -64.0944,
+      "supertrend": 3444.86,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "AMRT",
       "date": "2026-11-30",
       "close": 1090.0,
@@ -151,6 +196,36 @@
       "macd": -16.4791,
       "signal": -34.4499,
       "supertrend": 1229.18,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MIDI",
+      "date": "2026-11-30",
+      "close": 256.0,
+      "change_pct": 4.07,
+      "ema20": 253.17,
+      "macd": -1.5172,
+      "signal": -1.2439,
+      "supertrend": 242.58,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MBMA",
+      "date": "2026-11-30",
+      "close": 366.0,
+      "change_pct": 3.98,
+      "ema20": 340.26,
+      "macd": 1.9455,
+      "signal": -4.0994,
+      "supertrend": 341.56,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -196,6 +271,21 @@
       "macd": 58.6534,
       "signal": 38.1282,
       "supertrend": 3985.35,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "TOWR",
+      "date": "2026-11-30",
+      "close": 384.0,
+      "change_pct": 2.67,
+      "ema20": 378.06,
+      "macd": -0.723,
+      "signal": -1.9749,
+      "supertrend": 359.93,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -323,6 +413,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "BRIS",
+      "date": "2026-11-30",
+      "close": 1215.0,
+      "change_pct": 1.67,
+      "ema20": 1169.32,
+      "macd": 11.1031,
+      "signal": 5.1853,
+      "supertrend": 1176.15,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "BBNI",
       "date": "2026-11-30",
       "close": 3670.0,
@@ -331,6 +436,21 @@
       "macd": 57.524,
       "signal": 52.1435,
       "supertrend": 3588.13,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MYOR",
+      "date": "2026-11-30",
+      "close": 1545.0,
+      "change_pct": 1.64,
+      "ema20": 1474.72,
+      "macd": 33.6601,
+      "signal": 30.7031,
+      "supertrend": 1499.4,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -428,6 +548,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "BBYB",
+      "date": "2026-11-30",
+      "close": 171.0,
+      "change_pct": 0.59,
+      "ema20": 167.28,
+      "macd": 1.3092,
+      "signal": 0.5743,
+      "supertrend": 175.17,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "ANTM",
       "date": "2026-11-30",
       "close": 2730.0,
@@ -443,14 +578,59 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
-      "ticker": "GOTO",
+      "ticker": "BTPN",
       "date": "2026-11-30",
-      "close": 26.0,
+      "close": 2340.0,
       "change_pct": 0.0,
-      "ema20": 26.28,
-      "macd": -0.0435,
-      "signal": -0.1309,
-      "supertrend": 27.52,
+      "ema20": 2379.31,
+      "macd": -17.8852,
+      "signal": -11.2431,
+      "supertrend": 2341.56,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "BJTM",
+      "date": "2026-11-30",
+      "close": 505.0,
+      "change_pct": 0.0,
+      "ema20": 502.59,
+      "macd": 1.5084,
+      "signal": 1.301,
+      "supertrend": 501.32,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KLBF",
+      "date": "2026-11-30",
+      "close": 820.0,
+      "change_pct": 0.0,
+      "ema20": 778.73,
+      "macd": 16.983,
+      "signal": 13.8654,
+      "supertrend": 803.7,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MAIN",
+      "date": "2026-11-30",
+      "close": 550.0,
+      "change_pct": 0.0,
+      "ema20": 555.03,
+      "macd": -4.993,
+      "signal": -6.3176,
+      "supertrend": 559.48,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -473,19 +653,34 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
-      "ticker": "KLBF",
+      "ticker": "GOTO",
       "date": "2026-11-30",
-      "close": 820.0,
+      "close": 26.0,
       "change_pct": 0.0,
-      "ema20": 778.73,
-      "macd": 16.983,
-      "signal": 13.8654,
-      "supertrend": 803.7,
-      "ema_up": true,
+      "ema20": 26.28,
+      "macd": -0.0435,
+      "signal": -0.1309,
+      "supertrend": 27.52,
+      "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
-      "supertrend_bullish": true,
-      "status": "BULLISH TREND — LATE SIGNAL"
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "AUTO",
+      "date": "2026-11-30",
+      "close": 3000.0,
+      "change_pct": -0.33,
+      "ema20": 3100.92,
+      "macd": -64.5095,
+      "signal": -62.178,
+      "supertrend": 3048.79,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "HEAL",
@@ -563,6 +758,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "BJBR",
+      "date": "2026-11-30",
+      "close": 735.0,
+      "change_pct": -0.68,
+      "ema20": 728.99,
+      "macd": 2.5954,
+      "signal": 1.426,
+      "supertrend": 729.92,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "SMRA",
       "date": "2026-11-30",
       "close": 286.0,
@@ -638,6 +848,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "BDMN",
+      "date": "2026-11-30",
+      "close": 4700.0,
+      "change_pct": -1.05,
+      "ema20": 4707.88,
+      "macd": -0.7355,
+      "signal": -8.4324,
+      "supertrend": 4667.69,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RALS",
+      "date": "2026-11-30",
+      "close": 368.0,
+      "change_pct": -1.08,
+      "ema20": 370.3,
+      "macd": 0.1736,
+      "signal": 0.2366,
+      "supertrend": 367.66,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BSDE",
       "date": "2026-11-30",
       "close": 460.0,
@@ -665,6 +905,21 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTEL",
+      "date": "2026-11-30",
+      "close": 254.0,
+      "change_pct": -3.05,
+      "ema20": 304.22,
+      "macd": -27.9496,
+      "signal": -27.5949,
+      "supertrend": 276.37,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -713,50 +968,5 @@
       "status": "NOT QUALIFIED"
     }
   ],
-  "errors": [
-    {
-      "ticker": "BCA.JK",
-      "error": "Download failed"
-    },
-    {
-      "ticker": "BSI.JK",
-      "error": "Download failed"
-    },
-    {
-      "ticker": "```",
-      "error": "Download failed"
-    },
-    {
-      "ticker": "<caption>Ini daftar awal untuk uji coba, bukan seluruh saham BEI. Daftar lengkap akan kita otomatisasi setelah file scanner utama dibuat.</caption>",
-      "error": "Insufficient history"
-    },
-    {
-      "ticker": "### 3. Simpan file (Commit)",
-      "error": "Download failed"
-    },
-    {
-      "ticker": "Setelah nama dan isi sudah dimasukkan:",
-      "error": "Insufficient history"
-    },
-    {
-      "ticker": "1. Klik tombol hijau **Commit changes...** di kanan atas.",
-      "error": "Download failed"
-    },
-    {
-      "ticker": "2. Akan muncul kotak konfirmasi.",
-      "error": "Insufficient history"
-    },
-    {
-      "ticker": "3. Isi pesan commit, biarkan default atau tulis `Add initial ticker list`.",
-      "error": "Download failed"
-    },
-    {
-      "ticker": "4. Pastikan pilihan **Commit directly to the main branch** terpilih.",
-      "error": "Insufficient history"
-    },
-    {
-      "ticker": "5. Klik **Commit changes** untuk menyimpan.",
-      "error": "Download failed"
-    }
-  ]
+  "errors": []
 }
