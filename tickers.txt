@@ -1,7 +1,8 @@
 # IDX listed-company ticker snapshot
 # Source: wildangunawan/Dataset-Saham-IDX, List Emiten/all.csv
-# Source snapshot: 2026-06-01 (see source repository metadata)
-# License: CC BY-NC 4.0; attribution required; non-commercial use only.
+# Retrieved/accessed: 2026-12-02; upstream dataset freshness must be checked before relying on it.
+# Attribution: wildangunawan/Dataset-Saham-IDX, List Emiten/all.csv.
+# Source license: CC BY-NC 4.0; non-commercial use only. IDX data-use terms also apply.
 # Manual maintenance: add new IPO tickers and remove delisted/renamed tickers as needed.
 AADI.JK
 AALI.JK
