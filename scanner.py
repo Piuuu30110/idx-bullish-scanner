@@ -10,44 +10,74 @@ import yfinance as yf
 
 WIB = ZoneInfo("Asia/Jakarta")
 MAX_WORKERS = 4
-IDX_LIST_URL = "https://www.idx.co.id/primary/ListedCompany/GetListedCompanyJson"
+KSEI_SHARES_URL = "https://web.ksei.co.id/services/registered-securities/shares?setLocale=id-ID"
 
 
 def fetch_idx_tickers():
-    """Fetch the current listed-company universe directly from IDX."""
+    """
+    Fetch KSEI's registered-share directory.
+    This is a broad securities master and can include suspended or inactive legacy codes;
+    Yahoo Finance availability is assessed separately during the price scan.
+    """
+    from bs4 import BeautifulSoup
+    import re
+
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; IDX-Bullish-Scanner/1.0)",
-        "Accept": "application/json, text/plain, */*",
-        "Referer": "https://www.idx.co.id/",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "id-ID,id;q=0.9,en;q=0.8",
+        "Referer": "https://web.ksei.co.id/",
     }
     last_error = None
+
     for attempt in range(3):
         try:
-            response = requests.get(IDX_LIST_URL, headers=headers, timeout=30)
+            response = requests.get(KSEI_SHARES_URL, headers=headers, timeout=30)
             response.raise_for_status()
-            payload = response.json()
-            if isinstance(payload, dict):
-                payload = payload.get("data") or payload.get("Data")
-            if not isinstance(payload, list):
-                raise ValueError("IDX response is not a list")
+            soup = BeautifulSoup(response.text, "html.parser")
+
+            # Locate the shares table by its column headings, rather than scraping
+            # every four-letter link on the page.
+            shares_table = None
+            for table in soup.find_all("table"):
+                headings = [cell.get_text(" ", strip=True).lower()
+                            for cell in table.find_all("th")]
+                if any("kode" in heading for heading in headings):
+                    shares_table = table
+                    break
+
+            if shares_table is None:
+                raise ValueError("KSEI shares table was not found in the HTML response")
 
             tickers = set()
-            for item in payload:
-                if not isinstance(item, dict):
+            for row in shares_table.find_all("tr"):
+                cells = row.find_all(["td", "th"])
+                if len(cells) < 2:
                     continue
-                code = str(item.get("KodeEmiten") or "").strip().upper()
-                # Common shares use four-letter IDX codes; ignore empty/non-stock rows.
-                if len(code) == 4 and code.isalpha():
+                code = cells[1].get_text(" ", strip=True).upper()
+                if re.fullmatch(r"[A-Z]{4}", code):
                     tickers.add(f"{code}.JK")
 
-            if len(tickers) < 500:
-                raise ValueError(f"IDX returned only {len(tickers)} valid tickers; refusing partial universe")
+            # The current KSEI directory is close to 1,000 entries. A much smaller
+            # response is likely a blocked or truncated page and must not be scanned.
+            if not 800 <= len(tickers) <= 1100:
+                raise ValueError(
+                    f"KSEI returned {len(tickers)} share codes; refusing incomplete/unexpected universe"
+                )
+
+            print(f"KSEI registered-share universe loaded: {len(tickers)} codes")
             return sorted(tickers)
+
         except Exception as exc:
             last_error = exc
+            print(f"KSEI universe attempt {attempt + 1}/3 failed: {exc}")
             time.sleep(3 * (attempt + 1))
 
-    raise RuntimeError(f"Unable to retrieve a complete IDX ticker universe: {last_error}")
+    raise RuntimeError(
+        f"Unable to retrieve a validated KSEI share universe: {last_error}. "
+        "Existing results.json will not be overwritten."
+    )
 
 
 def calc_indicators(df):
@@ -219,7 +249,7 @@ def main():
     output = {
         "updated_at": now.isoformat(),
         "market_data_date": max([r["date"] for r in results], default=""),
-        "universe_source": "IDX official listed-company master",
+        "universe_source": "KSEI registered-share directory (may include suspended/inactive legacy codes)",
         "universe_fetched_at": now.isoformat(),
         "universe_count": len(tickers),
         "total_tickers": len(tickers),
