@@ -2,6 +2,13 @@ name: IDX Daily Bullish Scan
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - full-idx-upgrade
+    paths:
+      - "scanner.py"
+      - "tickers.txt"
+      - ".github/workflows/scan.yml"
   schedule:
     - cron: "45 9 * * 1-5"
 
