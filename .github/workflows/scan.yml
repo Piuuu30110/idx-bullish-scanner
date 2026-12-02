@@ -3,7 +3,7 @@ name: IDX Daily Bullish Scan
 on:
   workflow_dispatch:
   schedule:
-    - cron: "45 10 * * 1-5"
+    - cron: "45 9 * * 1-5"
 
 permissions:
   contents: write
