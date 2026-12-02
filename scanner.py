@@ -1,13 +1,54 @@
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, time as dt_time
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+import requests
 import yfinance as yf
 
 WIB = ZoneInfo("Asia/Jakarta")
-NOW = datetime.now(WIB)
+MAX_WORKERS = 4
+IDX_LIST_URL = "https://www.idx.co.id/primary/ListedCompany/GetListedCompanyJson"
+
+
+def fetch_idx_tickers():
+    """Fetch the current listed-company universe directly from IDX."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; IDX-Bullish-Scanner/1.0)",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://www.idx.co.id/",
+    }
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = requests.get(IDX_LIST_URL, headers=headers, timeout=30)
+            response.raise_for_status()
+            payload = response.json()
+            if isinstance(payload, dict):
+                payload = payload.get("data") or payload.get("Data")
+            if not isinstance(payload, list):
+                raise ValueError("IDX response is not a list")
+
+            tickers = set()
+            for item in payload:
+                if not isinstance(item, dict):
+                    continue
+                code = str(item.get("KodeEmiten") or "").strip().upper()
+                # Common shares use four-letter IDX codes; ignore empty/non-stock rows.
+                if len(code) == 4 and code.isalpha():
+                    tickers.add(f"{code}.JK")
+
+            if len(tickers) < 500:
+                raise ValueError(f"IDX returned only {len(tickers)} valid tickers; refusing partial universe")
+            return sorted(tickers)
+        except Exception as exc:
+            last_error = exc
+            time.sleep(3 * (attempt + 1))
+
+    raise RuntimeError(f"Unable to retrieve a complete IDX ticker universe: {last_error}")
+
 
 def calc_indicators(df):
     df = df.copy().dropna()
@@ -41,7 +82,6 @@ def calc_indicators(df):
             direction.iloc[i] = False
             continue
 
-        prev_st = st.iloc[i-1]
         prev_dir = direction.iloc[i-1]
 
         if prev_dir:
@@ -62,18 +102,20 @@ def calc_indicators(df):
     df["ST_Bullish"] = direction
     return df
 
+
 def scan_ticker(ticker):
     for attempt in range(3):
         try:
             df = yf.download(
                 ticker, period="6mo", interval="1d",
-                auto_adjust=False, progress=False, threads=False
+                auto_adjust=False, progress=False, threads=False,
+                timeout=20
             )
             if df is not None and not df.empty:
                 break
-            time.sleep(2)
+            time.sleep(2 * (attempt + 1))
         except Exception:
-            time.sleep(3)
+            time.sleep(3 * (attempt + 1))
     else:
         return None, "Download failed"
 
@@ -86,11 +128,11 @@ def scan_ticker(ticker):
 
     df = df[required].dropna()
     if len(df) < 40:
-        return None, "Insufficient history"
+        return None, "Insufficient history / no active quote"
 
-    # Jangan gunakan candle hari ini sebelum 17:30 WIB.
+    now = datetime.now(WIB)
     latest_date = df.index[-1].date()
-    if latest_date == NOW.date() and NOW.time() < dt_time(17, 30):
+    if latest_date == now.date() and now.time() < dt_time(17, 30):
         df = df.iloc[:-1]
 
     if len(df) < 40:
@@ -103,7 +145,6 @@ def scan_ticker(ticker):
     last = df.iloc[-1]
     prev = df.iloc[-2]
 
-    # MACD cross in any of the last 3 completed candles
     cross_recent = False
     for i in range(len(df)-3, len(df)):
         if i <= 0:
@@ -142,23 +183,31 @@ def scan_ticker(ticker):
     }
     return result, None
 
+
 def main():
-    with open("tickers.txt", encoding="utf-8") as f:
-        tickers = [x.strip() for x in f if x.strip()]
+    now = datetime.now(WIB)
+    tickers = fetch_idx_tickers()
+    print(f"IDX universe loaded: {len(tickers)} listed-company tickers")
 
     results, errors = [], []
-    for i, ticker in enumerate(tickers, 1):
-        print(f"[{i}/{len(tickers)}] Scanning {ticker}")
-        result, error = scan_ticker(ticker)
-        if result:
-            results.append(result)
-        else:
-            errors.append({"ticker": ticker, "error": error})
-        time.sleep(1)
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {executor.submit(scan_ticker, ticker): ticker for ticker in tickers}
+        for i, future in enumerate(as_completed(futures), 1):
+            ticker = futures[future]
+            try:
+                result, error = future.result()
+            except Exception as exc:
+                result, error = None, f"Unexpected error: {exc}"
+            if result:
+                results.append(result)
+            else:
+                errors.append({"ticker": ticker, "error": error})
+            if i % 50 == 0 or i == len(tickers):
+                print(f"Progress: {i}/{len(tickers)} | success {len(results)} | failed {len(errors)}")
 
     success_rate = len(results) / max(len(tickers), 1)
-    if success_rate < 0.60:
-        print("ERROR: less than 60% fetched. Keeping old results.")
+    if success_rate < 0.50:
+        print("ERROR: less than 50% fetched. Keeping old results.")
         raise SystemExit(1)
 
     results.sort(key=lambda x: (
@@ -168,8 +217,11 @@ def main():
     ), reverse=True)
 
     output = {
-        "updated_at": NOW.isoformat(),
+        "updated_at": now.isoformat(),
         "market_data_date": max([r["date"] for r in results], default=""),
+        "universe_source": "IDX official listed-company master",
+        "universe_fetched_at": now.isoformat(),
+        "universe_count": len(tickers),
         "total_tickers": len(tickers),
         "successful": len(results),
         "failed": len(errors),
@@ -183,6 +235,7 @@ def main():
         json.dump(output, f, indent=2, ensure_ascii=False)
 
     print("Scan complete:", output["strong_bullish"], "bullish stocks")
+
 
 if __name__ == "__main__":
     main()
