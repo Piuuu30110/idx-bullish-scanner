@@ -5,87 +5,43 @@ from datetime import datetime, time as dt_time
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-import requests
 import yfinance as yf
 
 WIB = ZoneInfo("Asia/Jakarta")
 MAX_WORKERS = 4
-COMPANIES_URL = "https://api.idxapi.io/companies"
-MIN_UNIVERSE_SIZE = 500
-
-
-def extract_company_rows(payload):
-    """Accept documented list responses and common JSON envelope variants."""
-    if isinstance(payload, list):
-        return payload
-    if isinstance(payload, dict):
-        for key in ("companies", "data", "items", "results"):
-            value = payload.get(key)
-            if isinstance(value, list):
-                return value
-            if isinstance(value, dict):
-                for nested_key in ("companies", "data", "items", "results"):
-                    nested = value.get(nested_key)
-                    if isinstance(nested, list):
-                        return nested
-    raise ValueError("Format respons daftar emiten tidak dikenali")
+TICKER_FILE = "tickers.txt"
 
 
 def fetch_idx_tickers():
-    """Fetch broad IDX ticker universe from public idxapi.io discovery endpoint."""
-    headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; IDX-Bullish-Scanner/1.0)",
-        "Accept": "application/json",
-    }
-    last_error = None
+    """Read the manually maintained IDX universe from tickers.txt."""
+    try:
+        with open(TICKER_FILE, "r", encoding="utf-8") as ticker_file:
+            raw_lines = ticker_file.read().splitlines()
+    except OSError as exc:
+        raise RuntimeError(f"Gagal membaca {TICKER_FILE}: {exc}") from exc
 
-    for attempt in range(3):
-        try:
-            response = requests.get(COMPANIES_URL, headers=headers, timeout=30)
-            response.raise_for_status()
-            rows = extract_company_rows(response.json())
+    tickers = set()
+    invalid_lines = []
 
-            tickers = set()
-            for item in rows:
-                if not isinstance(item, dict):
-                    continue
+    for line_number, raw in enumerate(raw_lines, 1):
+        code = raw.strip().upper()
+        if not code or code.startswith("#"):
+            continue
+        if code.endswith(".JK"):
+            code = code[:-3]
+        if 3 <= len(code) <= 5 and code.isalpha():
+            tickers.add(f"{code}.JK")
+        else:
+            invalid_lines.append(f"{line_number}:{raw}")
 
-                raw_code = (
-                    item.get("ticker")
-                    or item.get("symbol")
-                    or item.get("code")
-                    or item.get("Code")
-                    or item.get("stock_code")
-                    or item.get("stockCode")
-                )
-                if not raw_code:
-                    continue
+    if not tickers:
+        raise RuntimeError(f"{TICKER_FILE} kosong atau tidak berisi kode saham valid.")
 
-                code = str(raw_code).strip().upper()
-                if code.endswith(".JK"):
-                    code = code[:-3]
+    if invalid_lines:
+        print("Baris ticker diabaikan karena format tidak valid:", ", ".join(invalid_lines[:20]))
 
-                if 3 <= len(code) <= 5 and code.isalpha():
-                    tickers.add(f"{code}.JK")
-
-            if len(tickers) < MIN_UNIVERSE_SIZE:
-                raise ValueError(
-                    f"Hanya {len(tickers)} ticker valid diterima; "
-                    f"minimal {MIN_UNIVERSE_SIZE}. Daftar mungkin tidak lengkap."
-                )
-
-            return sorted(tickers), "idxapi.io public company discovery"
-
-        except Exception as exc:
-            last_error = exc
-            print(f"Percobaan sumber daftar {attempt + 1}/3 gagal: {exc}")
-            time.sleep(3 * (attempt + 1))
-
-    raise RuntimeError(
-        "Tidak bisa mengambil daftar saham yang cukup lengkap. "
-        f"Hasil scanner lama tidak akan ditimpa. Error terakhir: {last_error}"
-    )
-
+    print(f"Daftar saham manual dimuat: {len(tickers)} ticker dari {TICKER_FILE}")
+    return sorted(tickers), f"manual file: {TICKER_FILE}"
 
 def calc_indicators(df):
     df = df.copy().dropna()
