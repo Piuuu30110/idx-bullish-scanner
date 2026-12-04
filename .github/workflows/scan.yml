@@ -2,13 +2,12 @@ name: IDX Daily Bullish Scan
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - full-idx-upgrade
-    paths:
-      - "scanner.py"
-      - "tickers.txt"
-      - ".github/workflows/scan.yml"
+    inputs:
+      scan_tickers:
+        description: "Opsional: daftar ticker uji dipisahkan koma (contoh BBCA,BBRI). Kosongkan untuk semua ticker."
+        required: false
+        type: string
+        default: ""
   schedule:
     - cron: "45 9 * * 1-5"
 
@@ -33,6 +32,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run scanner
+        env:
+          IDX_EDGE_API_KEY: ${{ secrets.IDX_EDGE_API_KEY }}
+          SCAN_TICKERS: ${{ github.event.inputs.scan_tickers }}
         run: python scanner.py
 
       - name: Commit updated scan results
