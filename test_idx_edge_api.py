@@ -39,10 +39,13 @@ for ticker in TICKERS:
             data = payload
 
         rows = None
-        if isinstance(data, list):
+        if isinstance(payload, dict) and isinstance(payload.get("rows"), list):
+            rows = payload["rows"]
+            print("Array field: rows")
+        elif isinstance(data, list):
             rows = data
         elif isinstance(data, dict):
-            for key in ("items", "history", "candles", "results", "data"):
+            for key in ("rows", "items", "history", "candles", "results", "data"):
                 if isinstance(data.get(key), list):
                     rows = data[key]
                     print("Array field:", key)
