@@ -5,11 +5,13 @@ from datetime import datetime, time as dt_time
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-import yfinance as yf
+import requests
 
 WIB = ZoneInfo("Asia/Jakarta")
-MAX_WORKERS = 4
+MAX_WORKERS = 3
 TICKER_FILE = "tickers.txt"
+API_BASE_URL = "https://stock.arjum.com"
+API_KEY = __import__("os").getenv("IDX_EDGE_API_KEY", "").strip()
 
 
 def fetch_idx_tickers():
@@ -99,28 +101,54 @@ def calc_indicators(df):
     return df
 
 
-def scan_ticker(ticker):
-    for attempt in range(3):
-        try:
-            df = yf.download(
-                ticker,
-                period="6mo",
-                interval="1d",
-                auto_adjust=False,
-                progress=False,
-                threads=False,
-                timeout=20,
-            )
-            if df is not None and not df.empty:
-                break
-            time.sleep(2 * (attempt + 1))
-        except Exception:
-            time.sleep(3 * (attempt + 1))
-    else:
-        return None, "Download gagal"
+def fetch_history(ticker):
+    """Fetch daily OHLCV candles from IDX Edge PRO (one request per ticker)."""
+    if not API_KEY:
+        raise RuntimeError("GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
 
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_values(0)
+    code = ticker.replace(".JK", "").strip().upper()
+    response = requests.get(
+        f"{API_BASE_URL}/api/history/{code}",
+        headers={"X-API-Key": API_KEY, "Accept": "application/json"},
+        timeout=30,
+    )
+    response.raise_for_status()
+    payload = response.json()
+
+    rows = payload.get("rows") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Respons API tidak memiliki rows historis.")
+
+    df = pd.DataFrame(rows)
+    required_api = ["date", "open", "high", "low", "close", "volume"]
+    if not all(column in df.columns for column in required_api):
+        raise ValueError("Kolom tanggal/OHLCV tidak lengkap dari API.")
+
+    df = df[required_api].rename(
+        columns={
+            "open": "Open",
+            "high": "High",
+            "low": "Low",
+            "close": "Close",
+            "volume": "Volume",
+        }
+    )
+    df["Date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df.drop(columns=["date"]).set_index("Date")
+    for column in ["Open", "High", "Low", "Close", "Volume"]:
+        df[column] = pd.to_numeric(df[column], errors="coerce")
+    df = df.dropna().sort_index()
+    return df
+
+
+def scan_ticker(ticker):
+    try:
+        df = fetch_history(ticker)
+    except requests.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else "unknown"
+        return None, f"IDX Edge HTTP {status}"
+    except Exception as exc:
+        return None, f"IDX Edge: {exc}"
 
     required = ["Open", "High", "Low", "Close", "Volume"]
     if not all(column in df.columns for column in required):
@@ -191,6 +219,17 @@ def scan_ticker(ticker):
 def main():
     now = datetime.now(WIB)
     tickers, universe_source = fetch_idx_tickers()
+    # Optional small-universe override for safe validation; normal daily scans use all tickers.txt.
+    import os
+    selected = os.getenv("SCAN_TICKERS", "").strip()
+    if selected:
+        requested = {item.strip().upper().replace(".JK", "") for item in selected.split(",") if item.strip()}
+        tickers = [ticker for ticker in tickers if ticker.replace(".JK", "") in requested]
+        if not tickers:
+            raise RuntimeError("SCAN_TICKERS tidak cocok dengan ticker di tickers.txt.")
+        universe_source = f"test subset: {selected}"
+    if not API_KEY:
+        raise RuntimeError("GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
     print(f"Universe dimuat: {len(tickers)} ticker dari {universe_source}")
 
     results, errors = [], []
