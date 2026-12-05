@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "45 9 * * 1-5"
+    - cron: "0 9 * * 1-5"
 
 permissions:
   contents: write
