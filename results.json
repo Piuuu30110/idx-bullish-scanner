@@ -1,15 +1,45 @@
 {
-  "updated_at": "2026-12-05T14:13:57.625517+07:00",
+  "updated_at": "2026-12-05T14:26:09.642828+07:00",
   "market_data_date": "2026-12-04",
-  "universe_source": "manual file: tickers.txt",
-  "universe_fetched_at": "2026-12-05T14:13:57.625517+07:00",
+  "universe_source": "retry failed only: 355 ticker",
+  "universe_fetched_at": "2026-12-05T14:26:09.642828+07:00",
   "universe_count": 938,
   "total_tickers": 938,
-  "successful": 583,
-  "failed": 355,
-  "strong_bullish": 10,
-  "late_signal": 160,
+  "successful": 938,
+  "failed": 0,
+  "strong_bullish": 23,
+  "late_signal": 240,
   "results": [
+    {
+      "ticker": "POLA",
+      "date": "2026-12-04",
+      "close": 125.0,
+      "change_pct": 31.58,
+      "ema20": 97.24,
+      "macd": 4.1677,
+      "signal": 2.8802,
+      "supertrend": 92.34,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "PORT",
+      "date": "2026-12-04",
+      "close": 900.0,
+      "change_pct": 10.43,
+      "ema20": 874.94,
+      "macd": -13.763,
+      "signal": -13.931,
+      "supertrend": 803.29,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
     {
       "ticker": "BPII",
       "date": "2026-12-04",
@@ -71,6 +101,36 @@
       "status": "STRONG BULLISH SETUP"
     },
     {
+      "ticker": "MKAP",
+      "date": "2026-12-04",
+      "close": 1155.0,
+      "change_pct": 3.59,
+      "ema20": 1110.33,
+      "macd": 10.7955,
+      "signal": 8.7536,
+      "supertrend": 1099.74,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "MTWI",
+      "date": "2026-12-04",
+      "close": 232.0,
+      "change_pct": 3.57,
+      "ema20": 230.36,
+      "macd": -2.4258,
+      "signal": -2.7965,
+      "supertrend": 209.56,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
       "ticker": "DEWI",
       "date": "2026-12-04",
       "close": 270.0,
@@ -94,6 +154,81 @@
       "macd": 0.8827,
       "signal": -0.0278,
       "supertrend": 131.61,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "PDPP",
+      "date": "2026-12-04",
+      "close": 308.0,
+      "change_pct": 2.67,
+      "ema20": 301.21,
+      "macd": -0.3905,
+      "signal": -1.0867,
+      "supertrend": 291.07,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "SEMA",
+      "date": "2026-12-04",
+      "close": 364.0,
+      "change_pct": 1.68,
+      "ema20": 333.33,
+      "macd": 0.9938,
+      "signal": -3.8373,
+      "supertrend": 334.71,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "OBAT",
+      "date": "2026-12-04",
+      "close": 244.0,
+      "change_pct": 1.67,
+      "ema20": 242.58,
+      "macd": -0.3369,
+      "signal": -0.4497,
+      "supertrend": 237.75,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "KBLM",
+      "date": "2026-12-04",
+      "close": 336.0,
+      "change_pct": 1.2,
+      "ema20": 334.14,
+      "macd": -0.5422,
+      "signal": -0.7804,
+      "supertrend": 325.1,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "PGAS",
+      "date": "2026-12-04",
+      "close": 1605.0,
+      "change_pct": 0.94,
+      "ema20": 1529.86,
+      "macd": 35.7132,
+      "signal": 34.7385,
+      "supertrend": 1560.66,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": true,
@@ -146,6 +281,66 @@
       "status": "STRONG BULLISH SETUP"
     },
     {
+      "ticker": "OLIV",
+      "date": "2026-12-04",
+      "close": 51.0,
+      "change_pct": 0.0,
+      "ema20": 49.43,
+      "macd": 0.696,
+      "signal": 0.6477,
+      "supertrend": 47.83,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "RALS",
+      "date": "2026-12-04",
+      "close": 372.0,
+      "change_pct": 0.0,
+      "ema20": 370.58,
+      "macd": 0.3378,
+      "signal": 0.2162,
+      "supertrend": 367.74,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "KINO",
+      "date": "2026-12-04",
+      "close": 1405.0,
+      "change_pct": -0.71,
+      "ema20": 1398.91,
+      "macd": -9.3011,
+      "signal": -15.3087,
+      "supertrend": 1340.46,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "SGRO",
+      "date": "2026-12-04",
+      "close": 4040.0,
+      "change_pct": -0.74,
+      "ema20": 3945.47,
+      "macd": -15.0898,
+      "signal": -42.7291,
+      "supertrend": 3820.5,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "STRONG BULLISH SETUP"
+    },
+    {
       "ticker": "ASLC",
       "date": "2026-12-04",
       "close": 46.0,
@@ -159,6 +354,21 @@
       "macd_cross_recent": true,
       "supertrend_bullish": true,
       "status": "STRONG BULLISH SETUP"
+    },
+    {
+      "ticker": "PPRI",
+      "date": "2026-12-04",
+      "close": 82.0,
+      "change_pct": 5.13,
+      "ema20": 82.41,
+      "macd": -5.4667,
+      "signal": -6.4519,
+      "supertrend": 65.56,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "ASPI",
@@ -191,6 +401,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "RICY",
+      "date": "2026-12-04",
+      "close": 61.0,
+      "change_pct": 1.67,
+      "ema20": 59.21,
+      "macd": -0.303,
+      "signal": -0.6275,
+      "supertrend": 61.05,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "AMAN",
       "date": "2026-12-04",
       "close": 181.0,
@@ -199,6 +424,36 @@
       "macd": -1.509,
       "signal": -1.531,
       "supertrend": 184.9,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SAMF",
+      "date": "2026-12-04",
+      "close": 260.0,
+      "change_pct": 0.78,
+      "ema20": 261.79,
+      "macd": -3.5601,
+      "signal": -4.6402,
+      "supertrend": 252.73,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PNSE",
+      "date": "2026-12-04",
+      "close": 286.0,
+      "change_pct": 0.7,
+      "ema20": 328.08,
+      "macd": -33.039,
+      "signal": -36.6102,
+      "supertrend": 288.19,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": true,
@@ -461,6 +716,51 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "KREN",
+      "date": "2026-12-04",
+      "close": 12.0,
+      "change_pct": 0.0,
+      "ema20": 12.95,
+      "macd": -0.4862,
+      "signal": -0.506,
+      "supertrend": 13.51,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LPPS",
+      "date": "2026-12-04",
+      "close": 54.0,
+      "change_pct": 0.0,
+      "ema20": 55.23,
+      "macd": -0.5129,
+      "signal": -0.4722,
+      "supertrend": 55.6,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "ROTI",
+      "date": "2026-12-04",
+      "close": 400.0,
+      "change_pct": 0.0,
+      "ema20": 434.97,
+      "macd": -22.7044,
+      "signal": -22.9323,
+      "supertrend": 404.46,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "CLEO",
       "date": "2026-12-04",
       "close": 352.0,
@@ -473,6 +773,21 @@
       "macd_bullish": true,
       "macd_cross_recent": true,
       "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LPPF",
+      "date": "2026-12-04",
+      "close": 1660.0,
+      "change_pct": -0.6,
+      "ema20": 1644.14,
+      "macd": 11.1969,
+      "signal": 11.2519,
+      "supertrend": 1649.42,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
     },
     {
@@ -521,6 +836,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MERK",
+      "date": "2026-12-04",
+      "close": 3390.0,
+      "change_pct": -0.88,
+      "ema20": 3460.76,
+      "macd": -31.9582,
+      "signal": -31.4823,
+      "supertrend": 3474.21,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BELI",
       "date": "2026-12-04",
       "close": 187.0,
@@ -551,6 +881,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SDPC",
+      "date": "2026-12-04",
+      "close": 183.0,
+      "change_pct": -1.61,
+      "ema20": 187.41,
+      "macd": -1.7426,
+      "signal": -1.6562,
+      "supertrend": 181.68,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "DSSA",
       "date": "2026-12-04",
       "close": 600.0,
@@ -559,6 +904,21 @@
       "macd": -31.711,
       "signal": -34.1775,
       "supertrend": 577.06,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": true,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PGEO",
+      "date": "2026-12-04",
+      "close": 875.0,
+      "change_pct": -1.69,
+      "ema20": 897.6,
+      "macd": -13.7124,
+      "signal": -16.0208,
+      "supertrend": 865.41,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": true,
@@ -641,6 +1001,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SAGE",
+      "date": "2026-12-04",
+      "close": 15.0,
+      "change_pct": -6.25,
+      "ema20": 19.3,
+      "macd": -1.8717,
+      "signal": -1.7887,
+      "supertrend": 17.62,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": true,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "CSMI",
       "date": "2026-12-04",
       "close": 206.0,
@@ -656,6 +1031,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SMIL",
+      "date": "2026-12-04",
+      "close": 398.0,
+      "change_pct": 15.03,
+      "ema20": 398.26,
+      "macd": -11.1256,
+      "signal": -9.4463,
+      "supertrend": 312.23,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LIVE",
+      "date": "2026-12-04",
+      "close": 115.0,
+      "change_pct": 13.86,
+      "ema20": 106.48,
+      "macd": -1.7909,
+      "signal": -3.7169,
+      "supertrend": 98.52,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "GPRA",
       "date": "2026-12-04",
       "close": 100.0,
@@ -664,6 +1069,21 @@
       "macd": 0.4022,
       "signal": -0.5456,
       "supertrend": 86.26,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PLAN",
+      "date": "2026-12-04",
+      "close": 56.0,
+      "change_pct": 9.8,
+      "ema20": 47.59,
+      "macd": 0.9244,
+      "signal": -0.4528,
+      "supertrend": 47.25,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -701,6 +1121,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "NAYZ",
+      "date": "2026-12-04",
+      "close": 75.0,
+      "change_pct": 8.7,
+      "ema20": 74.77,
+      "macd": 0.3185,
+      "signal": 1.4966,
+      "supertrend": 65.13,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LAPD",
+      "date": "2026-12-04",
+      "close": 42.0,
+      "change_pct": 7.69,
+      "ema20": 40.66,
+      "macd": -2.0028,
+      "signal": -2.8841,
+      "supertrend": 39.49,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "WINR",
       "date": "2026-12-04",
       "close": 16.0,
@@ -731,6 +1181,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MMIX",
+      "date": "2026-12-04",
+      "close": 238.0,
+      "change_pct": 6.25,
+      "ema20": 360.23,
+      "macd": -81.3938,
+      "signal": -86.6082,
+      "supertrend": 243.77,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PCAR",
+      "date": "2026-12-04",
+      "close": 70.0,
+      "change_pct": 6.06,
+      "ema20": 65.5,
+      "macd": 0.3827,
+      "signal": -0.1464,
+      "supertrend": 62.88,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "IPTV",
       "date": "2026-12-04",
       "close": 18.0,
@@ -744,6 +1224,51 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PIPA",
+      "date": "2026-12-04",
+      "close": 92.0,
+      "change_pct": 5.75,
+      "ema20": 84.96,
+      "macd": -1.8281,
+      "signal": -3.725,
+      "supertrend": 81.09,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MANG",
+      "date": "2026-12-04",
+      "close": 94.0,
+      "change_pct": 5.62,
+      "ema20": 62.5,
+      "macd": 12.7987,
+      "signal": 9.8216,
+      "supertrend": 81.66,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MBSS",
+      "date": "2026-12-04",
+      "close": 2700.0,
+      "change_pct": 5.47,
+      "ema20": 3016.7,
+      "macd": -189.4688,
+      "signal": -175.893,
+      "supertrend": 2791.01,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "TALF",
@@ -851,6 +1376,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "NANO",
+      "date": "2026-12-04",
+      "close": 23.0,
+      "change_pct": 4.55,
+      "ema20": 24.27,
+      "macd": -0.7,
+      "signal": -0.6244,
+      "supertrend": 24.11,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MPPA",
+      "date": "2026-12-04",
+      "close": 25.0,
+      "change_pct": 4.17,
+      "ema20": 26.04,
+      "macd": -1.0809,
+      "signal": -1.3845,
+      "supertrend": 23.99,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BAIK",
       "date": "2026-12-04",
       "close": 210.0,
@@ -874,6 +1429,21 @@
       "macd": 14.7572,
       "signal": -20.9883,
       "supertrend": 1593.54,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "LPCK",
+      "date": "2026-12-04",
+      "close": 486.0,
+      "change_pct": 3.85,
+      "ema20": 444.83,
+      "macd": 4.2626,
+      "signal": -3.9963,
+      "supertrend": 437.58,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -911,6 +1481,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "NETV",
+      "date": "2026-12-04",
+      "close": 30.0,
+      "change_pct": 3.45,
+      "ema20": 28.86,
+      "macd": 0.5437,
+      "signal": 0.3239,
+      "supertrend": 31.49,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RODA",
+      "date": "2026-12-04",
+      "close": 31.0,
+      "change_pct": 3.33,
+      "ema20": 31.25,
+      "macd": -0.2467,
+      "signal": -0.3347,
+      "supertrend": 31.71,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "IRSX",
       "date": "2026-12-04",
       "close": 252.0,
@@ -934,6 +1534,36 @@
       "macd": -0.5775,
       "signal": -0.9748,
       "supertrend": 32.54,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RATU",
+      "date": "2026-12-04",
+      "close": 2260.0,
+      "change_pct": 3.2,
+      "ema20": 2189.75,
+      "macd": -38.2292,
+      "signal": -83.8188,
+      "supertrend": 2125.34,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MSKY",
+      "date": "2026-12-04",
+      "close": 33.0,
+      "change_pct": 3.12,
+      "ema20": 32.68,
+      "macd": -0.5579,
+      "signal": -0.937,
+      "supertrend": 33.22,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -966,6 +1596,66 @@
       "supertrend": 149.92,
       "ema_up": false,
       "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MBTO",
+      "date": "2026-12-04",
+      "close": 111.0,
+      "change_pct": 2.78,
+      "ema20": 107.43,
+      "macd": -0.1052,
+      "signal": -1.1702,
+      "supertrend": 105.7,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NATO",
+      "date": "2026-12-04",
+      "close": 945.0,
+      "change_pct": 2.72,
+      "ema20": 925.63,
+      "macd": 4.8355,
+      "signal": 5.5629,
+      "supertrend": 888.42,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SAME",
+      "date": "2026-12-04",
+      "close": 228.0,
+      "change_pct": 2.7,
+      "ema20": 228.12,
+      "macd": -3.6273,
+      "signal": -5.5816,
+      "supertrend": 216.45,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTMP",
+      "date": "2026-12-04",
+      "close": 39.0,
+      "change_pct": 2.63,
+      "ema20": 39.14,
+      "macd": -0.4315,
+      "signal": -0.6042,
+      "supertrend": 40.31,
+      "ema_up": false,
+      "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -1076,6 +1766,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "LFLO",
+      "date": "2026-12-04",
+      "close": 660.0,
+      "change_pct": 2.33,
+      "ema20": 672.61,
+      "macd": 1.6211,
+      "signal": 6.3663,
+      "supertrend": 679.33,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "TOOL",
       "date": "2026-12-04",
       "close": 45.0,
@@ -1151,6 +1856,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "OBMD",
+      "date": "2026-12-04",
+      "close": 143.0,
+      "change_pct": 2.14,
+      "ema20": 149.09,
+      "macd": -4.7359,
+      "signal": -4.7308,
+      "supertrend": 144.76,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMMT",
+      "date": "2026-12-04",
+      "close": 2390.0,
+      "change_pct": 2.14,
+      "ema20": 2464.02,
+      "macd": -85.2357,
+      "signal": -102.6283,
+      "supertrend": 2431.99,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "DKFT",
       "date": "2026-12-04",
       "close": 730.0,
@@ -1181,6 +1916,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "KICI",
+      "date": "2026-12-04",
+      "close": 202.0,
+      "change_pct": 2.02,
+      "ema20": 198.79,
+      "macd": -2.5536,
+      "signal": -4.892,
+      "supertrend": 192.62,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MITI",
+      "date": "2026-12-04",
+      "close": 210.0,
+      "change_pct": 1.94,
+      "ema20": 212.88,
+      "macd": -5.9213,
+      "signal": -8.2922,
+      "supertrend": 200.44,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BUVA",
       "date": "2026-12-04",
       "close": 318.0,
@@ -1204,6 +1969,21 @@
       "macd": 0.2056,
       "signal": -5.4367,
       "supertrend": 2048.71,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SCCO",
+      "date": "2026-12-04",
+      "close": 2650.0,
+      "change_pct": 1.92,
+      "ema20": 2599.36,
+      "macd": 14.9704,
+      "signal": 11.0858,
+      "supertrend": 2574.83,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -1361,6 +2141,111 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "RELI",
+      "date": "2026-12-04",
+      "close": 488.0,
+      "change_pct": 1.67,
+      "ema20": 484.13,
+      "macd": 0.1781,
+      "signal": -1.2003,
+      "supertrend": 491.23,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KMDS",
+      "date": "2026-12-04",
+      "close": 492.0,
+      "change_pct": 1.65,
+      "ema20": 490.64,
+      "macd": -2.51,
+      "signal": -2.3975,
+      "supertrend": 474.23,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PMJS",
+      "date": "2026-12-04",
+      "close": 123.0,
+      "change_pct": 1.65,
+      "ema20": 122.64,
+      "macd": -1.3622,
+      "signal": -2.1802,
+      "supertrend": 116.2,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "RSCH",
+      "date": "2026-12-04",
+      "close": 248.0,
+      "change_pct": 1.64,
+      "ema20": 269.51,
+      "macd": -29.5366,
+      "signal": -39.1448,
+      "supertrend": 229.81,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MAPA",
+      "date": "2026-12-04",
+      "close": 625.0,
+      "change_pct": 1.63,
+      "ema20": 616.79,
+      "macd": 7.5311,
+      "signal": 8.7854,
+      "supertrend": 641.18,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MEDS",
+      "date": "2026-12-04",
+      "close": 63.0,
+      "change_pct": 1.61,
+      "ema20": 61.79,
+      "macd": -0.1198,
+      "signal": -0.4941,
+      "supertrend": 59.29,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NINE",
+      "date": "2026-12-04",
+      "close": 63.0,
+      "change_pct": 1.61,
+      "ema20": 62.63,
+      "macd": -0.8545,
+      "signal": -1.2142,
+      "supertrend": 63.64,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "AALI",
       "date": "2026-12-04",
       "close": 9700.0,
@@ -1371,6 +2256,36 @@
       "supertrend": 9396.05,
       "ema_up": true,
       "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SQMI",
+      "date": "2026-12-04",
+      "close": 65.0,
+      "change_pct": 1.56,
+      "ema20": 66.06,
+      "macd": -1.7204,
+      "signal": -2.4127,
+      "supertrend": 62.4,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PYFA",
+      "date": "2026-12-04",
+      "close": 132.0,
+      "change_pct": 1.54,
+      "ema20": 133.22,
+      "macd": -3.0758,
+      "signal": -4.8861,
+      "supertrend": 128.2,
+      "ema_up": false,
+      "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
@@ -1421,6 +2336,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MGRO",
+      "date": "2026-12-04",
+      "close": 715.0,
+      "change_pct": 1.42,
+      "ema20": 680.19,
+      "macd": 3.3828,
+      "signal": -3.744,
+      "supertrend": 670.07,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "ACST",
       "date": "2026-12-04",
       "close": 72.0,
@@ -1451,6 +2381,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MASB",
+      "date": "2026-12-04",
+      "close": 2260.0,
+      "change_pct": 1.35,
+      "ema20": 2331.6,
+      "macd": -63.4778,
+      "signal": -75.4784,
+      "supertrend": 2216.07,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BAPA",
       "date": "2026-12-04",
       "close": 77.0,
@@ -1461,6 +2406,66 @@
       "supertrend": 80.57,
       "ema_up": false,
       "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SCNP",
+      "date": "2026-12-04",
+      "close": 155.0,
+      "change_pct": 1.31,
+      "ema20": 158.21,
+      "macd": -1.1802,
+      "signal": -0.2859,
+      "supertrend": 159.29,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SKBM",
+      "date": "2026-12-04",
+      "close": 466.0,
+      "change_pct": 1.3,
+      "ema20": 476.58,
+      "macd": -5.6853,
+      "signal": -4.694,
+      "supertrend": 478.84,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RCCC",
+      "date": "2026-12-04",
+      "close": 79.0,
+      "change_pct": 1.28,
+      "ema20": 73.02,
+      "macd": 0.3858,
+      "signal": -1.6497,
+      "supertrend": 72.16,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KBLI",
+      "date": "2026-12-04",
+      "close": 330.0,
+      "change_pct": 1.23,
+      "ema20": 329.66,
+      "macd": 0.6711,
+      "signal": 0.3308,
+      "supertrend": 335.87,
+      "ema_up": true,
+      "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -1526,6 +2531,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MEDC",
+      "date": "2026-12-04",
+      "close": 1280.0,
+      "change_pct": 1.19,
+      "ema20": 1242.55,
+      "macd": 1.3535,
+      "signal": -13.203,
+      "supertrend": 1228.05,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "CARS",
       "date": "2026-12-04",
       "close": 86.0,
@@ -1539,6 +2559,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "OPMS",
+      "date": "2026-12-04",
+      "close": 87.0,
+      "change_pct": 1.16,
+      "ema20": 81.9,
+      "macd": 1.6823,
+      "signal": 1.1888,
+      "supertrend": 84.07,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "AMAG",
@@ -1571,6 +2606,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "SMDM",
+      "date": "2026-12-04",
+      "close": 392.0,
+      "change_pct": 1.03,
+      "ema20": 398.3,
+      "macd": -5.9717,
+      "signal": -7.0359,
+      "supertrend": 402.04,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LABA",
+      "date": "2026-12-04",
+      "close": 100.0,
+      "change_pct": 1.01,
+      "ema20": 92.33,
+      "macd": 1.6803,
+      "signal": 0.4668,
+      "supertrend": 91.01,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "BBRI",
       "date": "2026-12-04",
       "close": 3100.0,
@@ -1584,6 +2649,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SATU",
+      "date": "2026-12-04",
+      "close": 206.0,
+      "change_pct": 0.98,
+      "ema20": 203.41,
+      "macd": -0.3726,
+      "signal": -1.7523,
+      "supertrend": 203.71,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "BMHS",
@@ -1661,6 +2741,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "RDTX",
+      "date": "2026-12-04",
+      "close": 560.0,
+      "change_pct": 0.9,
+      "ema20": 592.54,
+      "macd": -17.3387,
+      "signal": -13.6596,
+      "supertrend": 583.21,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMSM",
+      "date": "2026-12-04",
+      "close": 1700.0,
+      "change_pct": 0.89,
+      "ema20": 1657.84,
+      "macd": 17.514,
+      "signal": 12.2025,
+      "supertrend": 1675.87,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "ASLI",
       "date": "2026-12-04",
       "close": 230.0,
@@ -1669,6 +2779,21 @@
       "macd": -5.1188,
       "signal": -12.3859,
       "supertrend": 207.54,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "OKAS",
+      "date": "2026-12-04",
+      "close": 115.0,
+      "change_pct": 0.88,
+      "ema20": 101.72,
+      "macd": 4.7483,
+      "signal": 3.5035,
+      "supertrend": 107.51,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -1703,6 +2828,21 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MLBI",
+      "date": "2026-12-04",
+      "close": 6150.0,
+      "change_pct": 0.82,
+      "ema20": 6375.73,
+      "macd": -90.1018,
+      "signal": -48.3284,
+      "supertrend": 6249.56,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -1811,6 +2951,66 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "NSSS",
+      "date": "2026-12-04",
+      "close": 685.0,
+      "change_pct": 0.74,
+      "ema20": 660.29,
+      "macd": 22.8105,
+      "signal": 25.4468,
+      "supertrend": 707.6,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MPXL",
+      "date": "2026-12-04",
+      "close": 278.0,
+      "change_pct": 0.72,
+      "ema20": 289.8,
+      "macd": -1.0033,
+      "signal": 3.3799,
+      "supertrend": 285.3,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SNLK",
+      "date": "2026-12-04",
+      "close": 139.0,
+      "change_pct": 0.72,
+      "ema20": 170.07,
+      "macd": -17.6903,
+      "signal": -16.6161,
+      "supertrend": 146.82,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LMPI",
+      "date": "2026-12-04",
+      "close": 141.0,
+      "change_pct": 0.71,
+      "ema20": 138.94,
+      "macd": -0.319,
+      "signal": -0.8703,
+      "supertrend": 142.53,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "CITY",
       "date": "2026-12-04",
       "close": 148.0,
@@ -1901,6 +3101,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "PEVE",
+      "date": "2026-12-04",
+      "close": 310.0,
+      "change_pct": 0.65,
+      "ema20": 318.21,
+      "macd": -4.0365,
+      "signal": -3.4729,
+      "supertrend": 319.23,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BNGA",
       "date": "2026-12-04",
       "close": 1660.0,
@@ -1926,6 +3141,21 @@
       "supertrend": 337.63,
       "ema_up": false,
       "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MPIX",
+      "date": "2026-12-04",
+      "close": 167.0,
+      "change_pct": 0.6,
+      "ema20": 168.82,
+      "macd": 0.9761,
+      "signal": 0.5053,
+      "supertrend": 175.83,
+      "ema_up": false,
+      "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -1959,6 +3189,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MRAT",
+      "date": "2026-12-04",
+      "close": 380.0,
+      "change_pct": 0.53,
+      "ema20": 378.64,
+      "macd": -0.9067,
+      "signal": -1.9541,
+      "supertrend": 374.83,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "IPCC",
@@ -2036,6 +3281,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MSTI",
+      "date": "2026-12-04",
+      "close": 1080.0,
+      "change_pct": 0.47,
+      "ema20": 1117.62,
+      "macd": -21.4968,
+      "signal": -20.8994,
+      "supertrend": 1098.65,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTPW",
+      "date": "2026-12-04",
+      "close": 1075.0,
+      "change_pct": 0.47,
+      "ema20": 1041.75,
+      "macd": 5.9959,
+      "signal": -0.1925,
+      "supertrend": 1052.95,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "TUGU",
       "date": "2026-12-04",
       "close": 1205.0,
@@ -2066,6 +3341,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "RAJA",
+      "date": "2026-12-04",
+      "close": 488.0,
+      "change_pct": 0.41,
+      "ema20": 465.6,
+      "macd": 3.0214,
+      "signal": -4.0592,
+      "supertrend": 461.14,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "RISE",
+      "date": "2026-12-04",
+      "close": 492.0,
+      "change_pct": 0.41,
+      "ema20": 488.24,
+      "macd": -4.2438,
+      "signal": -8.9028,
+      "supertrend": 481.02,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "GHON",
       "date": "2026-12-04",
       "close": 1510.0,
@@ -2075,6 +3380,36 @@
       "signal": -13.2665,
       "supertrend": 1523.05,
       "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMGR",
+      "date": "2026-12-04",
+      "close": 1540.0,
+      "change_pct": 0.33,
+      "ema20": 1546.05,
+      "macd": 11.2641,
+      "signal": 19.8928,
+      "supertrend": 1562.83,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LSIP",
+      "date": "2026-12-04",
+      "close": 1560.0,
+      "change_pct": 0.32,
+      "ema20": 1548.98,
+      "macd": 10.4214,
+      "signal": 15.9096,
+      "supertrend": 1584.77,
+      "ema_up": true,
       "macd_bullish": false,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
@@ -2109,6 +3444,51 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SILO",
+      "date": "2026-12-04",
+      "close": 1605.0,
+      "change_pct": 0.31,
+      "ema20": 1646.72,
+      "macd": -28.6234,
+      "signal": -40.5039,
+      "supertrend": 1648.56,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MCOL",
+      "date": "2026-12-04",
+      "close": 3490.0,
+      "change_pct": 0.29,
+      "ema20": 3523.87,
+      "macd": -11.9131,
+      "signal": -2.2016,
+      "supertrend": 3505.78,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MBAP",
+      "date": "2026-12-04",
+      "close": 1840.0,
+      "change_pct": 0.27,
+      "ema20": 1819.1,
+      "macd": 23.5435,
+      "signal": 32.0615,
+      "supertrend": 1860.01,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "DUTI",
@@ -5141,6 +6521,1656 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "KAYU",
+      "date": "2026-12-04",
+      "close": 18.0,
+      "change_pct": 0.0,
+      "ema20": 18.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 18.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KBAG",
+      "date": "2026-12-04",
+      "close": 28.0,
+      "change_pct": 0.0,
+      "ema20": 28.83,
+      "macd": -0.5329,
+      "signal": -0.6746,
+      "supertrend": 27.28,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KBRI",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KEEN",
+      "date": "2026-12-04",
+      "close": 820.0,
+      "change_pct": 0.0,
+      "ema20": 823.71,
+      "macd": 0.3672,
+      "signal": 2.0519,
+      "supertrend": 829.02,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KEJU",
+      "date": "2026-12-04",
+      "close": 580.0,
+      "change_pct": 0.0,
+      "ema20": 568.31,
+      "macd": 4.4125,
+      "signal": 1.3742,
+      "supertrend": 569.24,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KETR",
+      "date": "2026-12-04",
+      "close": 500.0,
+      "change_pct": 0.0,
+      "ema20": 512.8,
+      "macd": -13.3897,
+      "signal": -18.6727,
+      "supertrend": 481.18,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KIAS",
+      "date": "2026-12-04",
+      "close": 21.0,
+      "change_pct": 0.0,
+      "ema20": 21.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 21.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KING",
+      "date": "2026-12-04",
+      "close": 198.0,
+      "change_pct": 0.0,
+      "ema20": 229.93,
+      "macd": -20.1138,
+      "signal": -19.7551,
+      "supertrend": 198.38,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KLIN",
+      "date": "2026-12-04",
+      "close": 100.0,
+      "change_pct": 0.0,
+      "ema20": 99.38,
+      "macd": -0.2171,
+      "signal": -0.4843,
+      "supertrend": 101.27,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KOIN",
+      "date": "2026-12-04",
+      "close": 78.0,
+      "change_pct": 0.0,
+      "ema20": 78.0,
+      "macd": 0.0001,
+      "signal": 0.0001,
+      "supertrend": 78.0,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KOTA",
+      "date": "2026-12-04",
+      "close": 72.0,
+      "change_pct": 0.0,
+      "ema20": 69.08,
+      "macd": -0.9088,
+      "signal": -3.2605,
+      "supertrend": 66.9,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KPIG",
+      "date": "2026-12-04",
+      "close": 30.0,
+      "change_pct": 0.0,
+      "ema20": 29.56,
+      "macd": -0.0129,
+      "signal": -0.3257,
+      "supertrend": 29.95,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KSIX",
+      "date": "2026-12-04",
+      "close": 346.0,
+      "change_pct": 0.0,
+      "ema20": 360.3,
+      "macd": -5.3893,
+      "signal": -3.3579,
+      "supertrend": 339.77,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KUAS",
+      "date": "2026-12-04",
+      "close": 62.0,
+      "change_pct": 0.0,
+      "ema20": 62.22,
+      "macd": -0.9306,
+      "signal": -1.6267,
+      "supertrend": 59.94,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LAJU",
+      "date": "2026-12-04",
+      "close": 44.0,
+      "change_pct": 0.0,
+      "ema20": 43.4,
+      "macd": -0.2121,
+      "signal": -0.5684,
+      "supertrend": 42.38,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "LCGP",
+      "date": "2026-11-09",
+      "close": 114.0,
+      "change_pct": 0.0,
+      "ema20": 114.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 114.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LCKM",
+      "date": "2026-12-04",
+      "close": 109.0,
+      "change_pct": 0.0,
+      "ema20": 109.0,
+      "macd": -0.0001,
+      "signal": -0.0002,
+      "supertrend": 109.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LINK",
+      "date": "2026-12-04",
+      "close": 790.0,
+      "change_pct": 0.0,
+      "ema20": 874.33,
+      "macd": -64.5394,
+      "signal": -76.9588,
+      "supertrend": 831.56,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LMAS",
+      "date": "2026-11-09",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LMSH",
+      "date": "2026-12-04",
+      "close": 256.0,
+      "change_pct": 0.0,
+      "ema20": 256.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 256.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LOPI",
+      "date": "2026-12-04",
+      "close": 37.0,
+      "change_pct": 0.0,
+      "ema20": 38.57,
+      "macd": -0.5506,
+      "signal": -0.9143,
+      "supertrend": 40.1,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LPGI",
+      "date": "2026-12-04",
+      "close": 610.0,
+      "change_pct": 0.0,
+      "ema20": 604.42,
+      "macd": -0.0039,
+      "signal": -1.7945,
+      "supertrend": 615.03,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LPIN",
+      "date": "2026-12-04",
+      "close": 454.0,
+      "change_pct": 0.0,
+      "ema20": 457.68,
+      "macd": 1.0941,
+      "signal": 3.195,
+      "supertrend": 467.81,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LRNA",
+      "date": "2026-12-04",
+      "close": 198.0,
+      "change_pct": 0.0,
+      "ema20": 199.54,
+      "macd": -0.5743,
+      "signal": -0.4562,
+      "supertrend": 202.19,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LUCY",
+      "date": "2026-12-04",
+      "close": 80.0,
+      "change_pct": 0.0,
+      "ema20": 88.85,
+      "macd": -6.7782,
+      "signal": -8.4122,
+      "supertrend": 84.28,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MABA",
+      "date": "2026-11-09",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MAGP",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MAPB",
+      "date": "2026-12-04",
+      "close": 1005.0,
+      "change_pct": 0.0,
+      "ema20": 1016.92,
+      "macd": -9.4768,
+      "signal": -11.3759,
+      "supertrend": 996.88,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MARI",
+      "date": "2026-12-04",
+      "close": 23.0,
+      "change_pct": 0.0,
+      "ema20": 23.0,
+      "macd": -0.0,
+      "signal": -0.0,
+      "supertrend": 23.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MARK",
+      "date": "2026-12-04",
+      "close": 1010.0,
+      "change_pct": 0.0,
+      "ema20": 992.68,
+      "macd": -2.1758,
+      "signal": -13.1171,
+      "supertrend": 999.12,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MAXI",
+      "date": "2026-12-04",
+      "close": 19.0,
+      "change_pct": 0.0,
+      "ema20": 19.03,
+      "macd": -0.3778,
+      "signal": -0.6647,
+      "supertrend": 17.4,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MAYA",
+      "date": "2026-12-04",
+      "close": 161.0,
+      "change_pct": 0.0,
+      "ema20": 161.65,
+      "macd": -1.19,
+      "signal": -1.8775,
+      "supertrend": 162.33,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MDIY",
+      "date": "2026-12-04",
+      "close": 750.0,
+      "change_pct": 0.0,
+      "ema20": 753.98,
+      "macd": -4.0708,
+      "signal": -6.8696,
+      "supertrend": 728.31,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MDRN",
+      "date": "2026-12-04",
+      "close": 26.0,
+      "change_pct": 0.0,
+      "ema20": 26.0,
+      "macd": -0.0001,
+      "signal": -0.0001,
+      "supertrend": 26.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MEGA",
+      "date": "2026-12-04",
+      "close": 1965.0,
+      "change_pct": 0.0,
+      "ema20": 1962.13,
+      "macd": 4.1798,
+      "signal": 5.6558,
+      "supertrend": 1944.34,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MENN",
+      "date": "2026-12-04",
+      "close": 53.0,
+      "change_pct": 0.0,
+      "ema20": 53.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 53.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "META",
+      "date": "2026-12-04",
+      "close": 238.0,
+      "change_pct": 0.0,
+      "ema20": 238.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 238.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MFMI",
+      "date": "2026-12-04",
+      "close": 1300.0,
+      "change_pct": 0.0,
+      "ema20": 1300.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 1300.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MIDI",
+      "date": "2026-12-04",
+      "close": 250.0,
+      "change_pct": 0.0,
+      "ema20": 253.28,
+      "macd": -0.8607,
+      "signal": -0.8393,
+      "supertrend": 257.46,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MKNT",
+      "date": "2026-12-04",
+      "close": 32.0,
+      "change_pct": 0.0,
+      "ema20": 29.41,
+      "macd": 2.351,
+      "signal": 3.1229,
+      "supertrend": 32.0,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MORA",
+      "date": "2026-12-04",
+      "close": 990.0,
+      "change_pct": 0.0,
+      "ema20": 1325.2,
+      "macd": -268.8113,
+      "signal": -329.4265,
+      "supertrend": 996.65,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MPMX",
+      "date": "2026-12-04",
+      "close": 1070.0,
+      "change_pct": 0.0,
+      "ema20": 1063.82,
+      "macd": 4.3186,
+      "signal": 5.7399,
+      "supertrend": 1077.58,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MPRO",
+      "date": "2026-12-04",
+      "close": 11425.0,
+      "change_pct": 0.0,
+      "ema20": 11462.94,
+      "macd": -31.3275,
+      "signal": -39.0283,
+      "supertrend": 11425.2,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MREI",
+      "date": "2026-12-04",
+      "close": 920.0,
+      "change_pct": 0.0,
+      "ema20": 920.0,
+      "macd": -0.0006,
+      "signal": -0.0009,
+      "supertrend": 920.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTDL",
+      "date": "2026-12-04",
+      "close": 428.0,
+      "change_pct": 0.0,
+      "ema20": 430.35,
+      "macd": -1.5023,
+      "signal": -2.6577,
+      "supertrend": 427.81,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTFN",
+      "date": "2026-12-04",
+      "close": 13.0,
+      "change_pct": 0.0,
+      "ema20": 13.0,
+      "macd": -0.0,
+      "signal": -0.0,
+      "supertrend": 13.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTLA",
+      "date": "2026-12-04",
+      "close": 700.0,
+      "change_pct": 0.0,
+      "ema20": 699.3,
+      "macd": 1.4648,
+      "signal": 2.1099,
+      "supertrend": 687.51,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTPS",
+      "date": "2026-12-04",
+      "close": 81.0,
+      "change_pct": 0.0,
+      "ema20": 81.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 81.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTRA",
+      "date": "2026-11-09",
+      "close": 244.0,
+      "change_pct": 0.0,
+      "ema20": 244.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 244.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTSM",
+      "date": "2026-12-04",
+      "close": 500.0,
+      "change_pct": 0.0,
+      "ema20": 500.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 500.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MYTX",
+      "date": "2026-12-04",
+      "close": 41.0,
+      "change_pct": 0.0,
+      "ema20": 41.0,
+      "macd": -0.0,
+      "signal": -0.0,
+      "supertrend": 41.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NAIK",
+      "date": "2026-12-04",
+      "close": 70.0,
+      "change_pct": 0.0,
+      "ema20": 68.28,
+      "macd": 0.8851,
+      "signal": 0.4658,
+      "supertrend": 67.36,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NASA",
+      "date": "2026-12-04",
+      "close": 30.0,
+      "change_pct": 0.0,
+      "ema20": 29.56,
+      "macd": -0.1187,
+      "signal": -0.3583,
+      "supertrend": 28.22,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NICK",
+      "date": "2026-12-04",
+      "close": 2430.0,
+      "change_pct": 0.0,
+      "ema20": 2443.11,
+      "macd": -11.0414,
+      "signal": -16.3325,
+      "supertrend": 2431.57,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NIRO",
+      "date": "2026-12-04",
+      "close": 130.0,
+      "change_pct": 0.0,
+      "ema20": 130.28,
+      "macd": -0.8618,
+      "signal": -1.3057,
+      "supertrend": 125.24,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NPGF",
+      "date": "2026-12-04",
+      "close": 43.0,
+      "change_pct": 0.0,
+      "ema20": 44.64,
+      "macd": 0.0217,
+      "signal": 0.2831,
+      "supertrend": 46.47,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NUSA",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "OCAP",
+      "date": "2026-12-04",
+      "close": 159.0,
+      "change_pct": 0.0,
+      "ema20": 159.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 159.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PADA",
+      "date": "2026-12-04",
+      "close": 91.0,
+      "change_pct": 0.0,
+      "ema20": 91.57,
+      "macd": -2.1395,
+      "signal": -3.6651,
+      "supertrend": 91.61,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PADI",
+      "date": "2026-12-04",
+      "close": 30.0,
+      "change_pct": 0.0,
+      "ema20": 30.78,
+      "macd": -0.6514,
+      "signal": -0.8396,
+      "supertrend": 32.03,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PANR",
+      "date": "2026-12-04",
+      "close": 298.0,
+      "change_pct": 0.0,
+      "ema20": 301.54,
+      "macd": -4.7868,
+      "signal": -7.2114,
+      "supertrend": 295.24,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PANS",
+      "date": "2026-12-04",
+      "close": 1550.0,
+      "change_pct": 0.0,
+      "ema20": 1554.82,
+      "macd": -3.8559,
+      "signal": -4.9304,
+      "supertrend": 1560.81,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PEGE",
+      "date": "2026-12-04",
+      "close": 120.0,
+      "change_pct": 0.0,
+      "ema20": 115.76,
+      "macd": 1.5465,
+      "signal": 0.8193,
+      "supertrend": 114.58,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PEHA",
+      "date": "2026-12-04",
+      "close": 278.0,
+      "change_pct": 0.0,
+      "ema20": 274.51,
+      "macd": 1.926,
+      "signal": 1.6132,
+      "supertrend": 284.92,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PGJO",
+      "date": "2026-12-04",
+      "close": 915.0,
+      "change_pct": 0.0,
+      "ema20": 895.6,
+      "macd": 23.3234,
+      "signal": 28.2287,
+      "supertrend": 889.34,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PGLI",
+      "date": "2026-12-04",
+      "close": 218.0,
+      "change_pct": 0.0,
+      "ema20": 225.08,
+      "macd": -6.3641,
+      "signal": -8.3032,
+      "supertrend": 209.4,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PLAS",
+      "date": "2026-11-09",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PLIN",
+      "date": "2026-12-04",
+      "close": 2510.0,
+      "change_pct": 0.0,
+      "ema20": 2510.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 2510.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PMMP",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "POLL",
+      "date": "2026-12-04",
+      "close": 112.0,
+      "change_pct": 0.0,
+      "ema20": 112.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 112.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "POLY",
+      "date": "2026-12-04",
+      "close": 32.0,
+      "change_pct": 0.0,
+      "ema20": 32.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 32.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "POOL",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "POSA",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PPRO",
+      "date": "2026-12-04",
+      "close": 13.0,
+      "change_pct": 0.0,
+      "ema20": 13.54,
+      "macd": -0.2642,
+      "signal": -0.2659,
+      "supertrend": 12.47,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PRAY",
+      "date": "2026-12-04",
+      "close": 730.0,
+      "change_pct": 0.0,
+      "ema20": 716.09,
+      "macd": 3.8788,
+      "signal": 1.8913,
+      "supertrend": 721.41,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PSDN",
+      "date": "2026-12-04",
+      "close": 126.0,
+      "change_pct": 0.0,
+      "ema20": 111.54,
+      "macd": 7.9329,
+      "signal": 6.2291,
+      "supertrend": 120.63,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PSGO",
+      "date": "2026-12-04",
+      "close": 183.0,
+      "change_pct": 0.0,
+      "ema20": 185.33,
+      "macd": -0.9939,
+      "signal": -0.801,
+      "supertrend": 180.7,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTDU",
+      "date": "2026-12-04",
+      "close": 70.0,
+      "change_pct": 0.0,
+      "ema20": 70.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 70.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTMR",
+      "date": "2026-12-04",
+      "close": 374.0,
+      "change_pct": 0.0,
+      "ema20": 374.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 374.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTPP",
+      "date": "2026-12-04",
+      "close": 161.0,
+      "change_pct": 0.0,
+      "ema20": 161.29,
+      "macd": -0.2851,
+      "signal": -0.4136,
+      "supertrend": 161.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTPS",
+      "date": "2026-12-04",
+      "close": 120.0,
+      "change_pct": 0.0,
+      "ema20": 122.01,
+      "macd": -1.5266,
+      "signal": -2.1067,
+      "supertrend": 118.69,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PURA",
+      "date": "2026-12-04",
+      "close": 26.0,
+      "change_pct": 0.0,
+      "ema20": 27.42,
+      "macd": -0.7104,
+      "signal": -0.7622,
+      "supertrend": 27.51,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PURE",
+      "date": "2026-12-04",
+      "close": 51.0,
+      "change_pct": 0.0,
+      "ema20": 51.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 51.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RAFI",
+      "date": "2026-12-04",
+      "close": 36.0,
+      "change_pct": 0.0,
+      "ema20": 36.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 36.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RANC",
+      "date": "2026-12-04",
+      "close": 510.0,
+      "change_pct": 0.0,
+      "ema20": 503.54,
+      "macd": 1.1547,
+      "signal": -0.4815,
+      "supertrend": 516.4,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "REAL",
+      "date": "2026-12-04",
+      "close": 29.0,
+      "change_pct": 0.0,
+      "ema20": 29.73,
+      "macd": -0.9589,
+      "signal": -1.2544,
+      "supertrend": 26.43,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RGAS",
+      "date": "2026-12-04",
+      "close": 67.0,
+      "change_pct": 0.0,
+      "ema20": 66.64,
+      "macd": -0.1116,
+      "signal": -0.6929,
+      "supertrend": 68.63,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RIMO",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RSGK",
+      "date": "2026-12-04",
+      "close": 965.0,
+      "change_pct": 0.0,
+      "ema20": 979.72,
+      "macd": -6.4022,
+      "signal": -4.6701,
+      "supertrend": 997.81,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RUNS",
+      "date": "2026-12-04",
+      "close": 72.0,
+      "change_pct": 0.0,
+      "ema20": 71.35,
+      "macd": 2.9479,
+      "signal": 3.4817,
+      "supertrend": 75.83,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SBAT",
+      "date": "2026-11-09",
+      "close": 1.0,
+      "change_pct": 0.0,
+      "ema20": 1.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 1.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SCMA",
+      "date": "2026-12-04",
+      "close": 147.0,
+      "change_pct": 0.0,
+      "ema20": 140.53,
+      "macd": 1.0371,
+      "signal": -0.8349,
+      "supertrend": 141.9,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SCPI",
+      "date": "2026-12-04",
+      "close": 29000.0,
+      "change_pct": 0.0,
+      "ema20": 29000.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 29000.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SDRA",
+      "date": "2026-12-04",
+      "close": 160.0,
+      "change_pct": 0.0,
+      "ema20": 163.44,
+      "macd": -1.8697,
+      "signal": -2.5122,
+      "supertrend": 159.66,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SFAN",
+      "date": "2026-12-04",
+      "close": 1905.0,
+      "change_pct": 0.0,
+      "ema20": 1932.42,
+      "macd": -11.451,
+      "signal": -9.659,
+      "supertrend": 1922.7,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SGER",
+      "date": "2026-12-04",
+      "close": 615.0,
+      "change_pct": 0.0,
+      "ema20": 627.36,
+      "macd": -15.97,
+      "signal": -21.1642,
+      "supertrend": 589.73,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SIMA",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SINI",
+      "date": "2026-12-04",
+      "close": 9800.0,
+      "change_pct": 0.0,
+      "ema20": 9844.25,
+      "macd": -36.3872,
+      "signal": -83.6042,
+      "supertrend": 9980.24,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SKYB",
+      "date": "2026-11-09",
+      "close": 51.0,
+      "change_pct": 0.0,
+      "ema20": 51.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 51.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMAR",
+      "date": "2026-12-04",
+      "close": 5800.0,
+      "change_pct": 0.0,
+      "ema20": 6335.88,
+      "macd": -240.9999,
+      "signal": -201.4375,
+      "supertrend": 6000.79,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMCB",
+      "date": "2026-12-04",
+      "close": 775.0,
+      "change_pct": 0.0,
+      "ema20": 775.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 775.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMKL",
+      "date": "2026-12-04",
+      "close": 133.0,
+      "change_pct": 0.0,
+      "ema20": 137.92,
+      "macd": -0.3886,
+      "signal": 0.31,
+      "supertrend": 139.28,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMKM",
+      "date": "2026-12-04",
+      "close": 71.0,
+      "change_pct": 0.0,
+      "ema20": 73.88,
+      "macd": -1.0952,
+      "signal": -1.0283,
+      "supertrend": 75.02,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMRU",
+      "date": "2026-12-04",
+      "close": 50.0,
+      "change_pct": 0.0,
+      "ema20": 50.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 50.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SOLA",
+      "date": "2026-12-04",
+      "close": 70.0,
+      "change_pct": 0.0,
+      "ema20": 67.68,
+      "macd": 1.1325,
+      "signal": 0.9236,
+      "supertrend": 67.54,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SOUL",
+      "date": "2026-12-04",
+      "close": 37.0,
+      "change_pct": 0.0,
+      "ema20": 37.0,
+      "macd": -0.0,
+      "signal": -0.0001,
+      "supertrend": 37.0,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SPTO",
+      "date": "2026-12-04",
+      "close": 575.0,
+      "change_pct": 0.0,
+      "ema20": 585.19,
+      "macd": -5.1754,
+      "signal": -3.8985,
+      "supertrend": 580.94,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SRIL",
+      "date": "2026-11-09",
+      "close": 146.0,
+      "change_pct": 0.0,
+      "ema20": 146.0,
+      "macd": 0.0,
+      "signal": 0.0,
+      "supertrend": 146.0,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SRAJ",
+      "date": "2026-12-04",
+      "close": 10500.0,
+      "change_pct": 0.0,
+      "ema20": 10572.55,
+      "macd": -82.1482,
+      "signal": -123.3637,
+      "supertrend": 10477.32,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMMA",
+      "date": "2026-12-04",
+      "close": 21125.0,
+      "change_pct": -0.12,
+      "ema20": 21097.43,
+      "macd": 59.5837,
+      "signal": 95.8756,
+      "supertrend": 21140.02,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BDMN",
       "date": "2026-12-04",
       "close": 4930.0,
@@ -5199,6 +8229,51 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KONI",
+      "date": "2026-12-04",
+      "close": 1650.0,
+      "change_pct": -0.3,
+      "ema20": 1701.98,
+      "macd": 9.9494,
+      "signal": 9.6477,
+      "supertrend": 1813.5,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PRDA",
+      "date": "2026-12-04",
+      "close": 3340.0,
+      "change_pct": -0.3,
+      "ema20": 3403.06,
+      "macd": -33.701,
+      "signal": -28.1354,
+      "supertrend": 3301.52,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NFCX",
+      "date": "2026-12-04",
+      "close": 1600.0,
+      "change_pct": -0.31,
+      "ema20": 1675.96,
+      "macd": -34.4773,
+      "signal": -25.9834,
+      "supertrend": 1625.36,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "HEXA",
@@ -5351,6 +8426,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "NISP",
+      "date": "2026-12-04",
+      "close": 1210.0,
+      "change_pct": -0.41,
+      "ema20": 1178.47,
+      "macd": 10.537,
+      "signal": 4.7823,
+      "supertrend": 1182.95,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "TOTL",
       "date": "2026-12-04",
       "close": 1160.0,
@@ -5363,6 +8453,21 @@
       "macd_bullish": false,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SHIP",
+      "date": "2026-12-04",
+      "close": 2330.0,
+      "change_pct": -0.43,
+      "ema20": 2318.85,
+      "macd": 22.5415,
+      "signal": 23.3196,
+      "supertrend": 2201.15,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
     },
     {
@@ -5456,6 +8561,51 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MGNA",
+      "date": "2026-12-04",
+      "close": 198.0,
+      "change_pct": -0.5,
+      "ema20": 194.95,
+      "macd": 9.0117,
+      "signal": 13.1158,
+      "supertrend": 214.13,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NOBU",
+      "date": "2026-12-04",
+      "close": 400.0,
+      "change_pct": -0.5,
+      "ema20": 400.28,
+      "macd": 0.1452,
+      "signal": -1.0654,
+      "supertrend": 393.7,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MBMA",
+      "date": "2026-12-04",
+      "close": 394.0,
+      "change_pct": -0.51,
+      "ema20": 358.77,
+      "macd": 13.2459,
+      "signal": 6.355,
+      "supertrend": 380.97,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "ATIC",
       "date": "2026-12-04",
       "close": 386.0,
@@ -5486,6 +8636,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "LPLI",
+      "date": "2026-12-04",
+      "close": 183.0,
+      "change_pct": -0.54,
+      "ema20": 185.46,
+      "macd": -1.1926,
+      "signal": -1.4106,
+      "supertrend": 181.38,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "CBRE",
       "date": "2026-12-04",
       "close": 360.0,
@@ -5498,6 +8663,66 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MDKI",
+      "date": "2026-12-04",
+      "close": 180.0,
+      "change_pct": -0.55,
+      "ema20": 180.68,
+      "macd": -0.1122,
+      "signal": -0.22,
+      "supertrend": 182.61,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "OASA",
+      "date": "2026-12-04",
+      "close": 181.0,
+      "change_pct": -0.55,
+      "ema20": 176.87,
+      "macd": 0.8226,
+      "signal": -1.0579,
+      "supertrend": 172.58,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NELY",
+      "date": "2026-12-04",
+      "close": 178.0,
+      "change_pct": -0.56,
+      "ema20": 177.11,
+      "macd": 1.5457,
+      "signal": 1.3687,
+      "supertrend": 186.53,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RUIS",
+      "date": "2026-12-04",
+      "close": 176.0,
+      "change_pct": -0.56,
+      "ema20": 178.86,
+      "macd": -0.4013,
+      "signal": -0.106,
+      "supertrend": 178.45,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -5531,6 +8756,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "KOPI",
+      "date": "2026-12-04",
+      "close": 170.0,
+      "change_pct": -0.58,
+      "ema20": 169.31,
+      "macd": 1.731,
+      "signal": 2.0845,
+      "supertrend": 168.69,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "AVIA",
       "date": "2026-12-04",
       "close": 336.0,
@@ -5541,6 +8781,21 @@
       "supertrend": 343.42,
       "ema_up": true,
       "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SIDO",
+      "date": "2026-12-04",
+      "close": 336.0,
+      "change_pct": -0.59,
+      "ema20": 336.31,
+      "macd": 0.8193,
+      "signal": 1.2142,
+      "supertrend": 342.21,
+      "ema_up": false,
+      "macd_bullish": false,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -5591,6 +8846,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "PSSI",
+      "date": "2026-12-04",
+      "close": 320.0,
+      "change_pct": -0.62,
+      "ema20": 322.25,
+      "macd": -2.3162,
+      "signal": -3.0925,
+      "supertrend": 324.22,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMDR",
+      "date": "2026-12-04",
+      "close": 320.0,
+      "change_pct": -0.62,
+      "ema20": 327.12,
+      "macd": -5.9273,
+      "signal": -7.7483,
+      "supertrend": 324.58,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "JIHD",
       "date": "2026-12-04",
       "close": 314.0,
@@ -5604,6 +8889,36 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MLIA",
+      "date": "2026-12-04",
+      "close": 158.0,
+      "change_pct": -0.63,
+      "ema20": 167.02,
+      "macd": -5.4386,
+      "signal": -5.7199,
+      "supertrend": 161.79,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PNBN",
+      "date": "2026-12-04",
+      "close": 790.0,
+      "change_pct": -0.63,
+      "ema20": 775.26,
+      "macd": 10.6376,
+      "signal": 8.8021,
+      "supertrend": 777.28,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "ADMF",
@@ -5771,6 +9086,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "SAPX",
+      "date": "2026-12-04",
+      "close": 282.0,
+      "change_pct": -0.7,
+      "ema20": 271.46,
+      "macd": 3.7726,
+      "signal": -0.0923,
+      "supertrend": 268.08,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "DOSS",
       "date": "2026-12-04",
       "close": 138.0,
@@ -5876,6 +9206,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MAHA",
+      "date": "2026-12-04",
+      "close": 130.0,
+      "change_pct": -0.76,
+      "ema20": 129.42,
+      "macd": 0.1259,
+      "signal": -0.2689,
+      "supertrend": 127.28,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "APLI",
       "date": "2026-12-04",
       "close": 254.0,
@@ -5886,6 +9231,36 @@
       "supertrend": 260.61,
       "ema_up": false,
       "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PBID",
+      "date": "2026-12-04",
+      "close": 640.0,
+      "change_pct": -0.78,
+      "ema20": 618.14,
+      "macd": 16.748,
+      "signal": 16.8677,
+      "supertrend": 630.15,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PRIM",
+      "date": "2026-12-04",
+      "close": 127.0,
+      "change_pct": -0.78,
+      "ema20": 128.39,
+      "macd": 0.6256,
+      "signal": 1.291,
+      "supertrend": 130.24,
+      "ema_up": false,
+      "macd_bullish": false,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -5921,6 +9296,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SAFE",
+      "date": "2026-12-04",
+      "close": 615.0,
+      "change_pct": -0.81,
+      "ema20": 645.14,
+      "macd": -17.1223,
+      "signal": -18.2604,
+      "supertrend": 655.62,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "VERN",
       "date": "2026-12-04",
       "close": 119.0,
@@ -5929,6 +9319,51 @@
       "macd": -9.1511,
       "signal": -11.1405,
       "supertrend": 117.37,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KOKA",
+      "date": "2026-12-04",
+      "close": 119.0,
+      "change_pct": -0.83,
+      "ema20": 119.22,
+      "macd": -0.1395,
+      "signal": -0.6511,
+      "supertrend": 114.96,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RAAM",
+      "date": "2026-12-04",
+      "close": 120.0,
+      "change_pct": -0.83,
+      "ema20": 122.49,
+      "macd": -1.936,
+      "signal": -2.4219,
+      "supertrend": 121.22,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MMLP",
+      "date": "2026-12-04",
+      "close": 236.0,
+      "change_pct": -0.84,
+      "ema20": 238.67,
+      "macd": 0.4106,
+      "signal": 0.1668,
+      "supertrend": 232.82,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -5949,6 +9384,36 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MICE",
+      "date": "2026-12-04",
+      "close": 466.0,
+      "change_pct": -0.85,
+      "ema20": 469.06,
+      "macd": -0.4609,
+      "signal": -1.1309,
+      "supertrend": 462.41,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTIS",
+      "date": "2026-12-04",
+      "close": 232.0,
+      "change_pct": -0.85,
+      "ema20": 218.58,
+      "macd": 5.922,
+      "signal": 5.1203,
+      "supertrend": 214.16,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "CPIN",
@@ -6011,6 +9476,66 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MUTU",
+      "date": "2026-12-04",
+      "close": 112.0,
+      "change_pct": -0.88,
+      "ema20": 106.97,
+      "macd": 1.1354,
+      "signal": 0.3499,
+      "supertrend": 108.91,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PALM",
+      "date": "2026-12-04",
+      "close": 226.0,
+      "change_pct": -0.88,
+      "ema20": 223.14,
+      "macd": -0.0269,
+      "signal": -1.7005,
+      "supertrend": 217.65,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PTSN",
+      "date": "2026-12-04",
+      "close": 226.0,
+      "change_pct": -0.88,
+      "ema20": 241.27,
+      "macd": -12.7654,
+      "signal": -16.7993,
+      "supertrend": 219.35,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SHID",
+      "date": "2026-12-04",
+      "close": 560.0,
+      "change_pct": -0.88,
+      "ema20": 572.97,
+      "macd": -12.6603,
+      "signal": -17.0738,
+      "supertrend": 588.33,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "AGRO",
       "date": "2026-12-04",
       "close": 111.0,
@@ -6056,6 +9581,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "NZIA",
+      "date": "2026-12-04",
+      "close": 111.0,
+      "change_pct": -0.89,
+      "ema20": 107.69,
+      "macd": 2.7843,
+      "signal": 2.2396,
+      "supertrend": 107.66,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "IDPR",
       "date": "2026-12-04",
       "close": 220.0,
@@ -6069,6 +9609,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SIMP",
+      "date": "2026-12-04",
+      "close": 550.0,
+      "change_pct": -0.9,
+      "ema20": 555.27,
+      "macd": 1.2883,
+      "signal": 3.0074,
+      "supertrend": 567.46,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "AMIN",
@@ -6101,6 +9656,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "KDSI",
+      "date": "2026-12-04",
+      "close": 430.0,
+      "change_pct": -0.92,
+      "ema20": 435.42,
+      "macd": -2.6798,
+      "signal": -3.2134,
+      "supertrend": 434.37,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "WINE",
       "date": "2026-12-04",
       "close": 106.0,
@@ -6109,6 +9679,51 @@
       "macd": -1.69,
       "signal": -2.2169,
       "supertrend": 103.63,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KMTR",
+      "date": "2026-12-04",
+      "close": 214.0,
+      "change_pct": -0.93,
+      "ema20": 213.21,
+      "macd": 0.1718,
+      "signal": -0.6952,
+      "supertrend": 224.34,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PURI",
+      "date": "2026-12-04",
+      "close": 107.0,
+      "change_pct": -0.93,
+      "ema20": 109.33,
+      "macd": -1.0352,
+      "signal": -1.4861,
+      "supertrend": 105.89,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SBMA",
+      "date": "2026-12-04",
+      "close": 107.0,
+      "change_pct": -0.93,
+      "ema20": 107.45,
+      "macd": -1.4868,
+      "signal": -2.0878,
+      "supertrend": 101.52,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6143,6 +9758,21 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MAPI",
+      "date": "2026-12-04",
+      "close": 1045.0,
+      "change_pct": -0.95,
+      "ema20": 1107.1,
+      "macd": -46.5855,
+      "signal": -54.319,
+      "supertrend": 1069.64,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -6266,6 +9896,51 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MYOH",
+      "date": "2026-12-04",
+      "close": 990.0,
+      "change_pct": -1.0,
+      "ema20": 990.85,
+      "macd": 6.125,
+      "signal": 6.6971,
+      "supertrend": 983.96,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PUDP",
+      "date": "2026-12-04",
+      "close": 198.0,
+      "change_pct": -1.0,
+      "ema20": 202.73,
+      "macd": -2.0557,
+      "signal": -2.4887,
+      "supertrend": 196.48,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SICO",
+      "date": "2026-12-04",
+      "close": 96.0,
+      "change_pct": -1.03,
+      "ema20": 96.56,
+      "macd": -0.4067,
+      "signal": -0.8755,
+      "supertrend": 94.4,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "TGKA",
       "date": "2026-12-04",
       "close": 4750.0,
@@ -6279,6 +9954,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MSIE",
+      "date": "2026-12-04",
+      "close": 95.0,
+      "change_pct": -1.04,
+      "ema20": 85.28,
+      "macd": 1.7265,
+      "signal": -0.4928,
+      "supertrend": 85.57,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "CBUT",
@@ -6446,6 +10136,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MCAS",
+      "date": "2026-12-04",
+      "close": 178.0,
+      "change_pct": -1.11,
+      "ema20": 187.3,
+      "macd": -4.6982,
+      "signal": -4.2797,
+      "supertrend": 182.28,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "HUMI",
       "date": "2026-12-04",
       "close": 88.0,
@@ -6454,6 +10159,21 @@
       "macd": 0.7244,
       "signal": -0.5275,
       "supertrend": 84.35,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "LUCK",
+      "date": "2026-12-04",
+      "close": 88.0,
+      "change_pct": -1.12,
+      "ema20": 87.99,
+      "macd": -0.0246,
+      "signal": -0.3495,
+      "supertrend": 85.16,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6476,6 +10196,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MSJA",
+      "date": "2026-12-04",
+      "close": 348.0,
+      "change_pct": -1.14,
+      "ema20": 383.67,
+      "macd": -36.6316,
+      "signal": -48.9332,
+      "supertrend": 330.63,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "OMED",
+      "date": "2026-12-04",
+      "close": 170.0,
+      "change_pct": -1.16,
+      "ema20": 175.16,
+      "macd": -2.8233,
+      "signal": -3.3789,
+      "supertrend": 175.63,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "HYGN",
       "date": "2026-12-04",
       "close": 168.0,
@@ -6484,6 +10234,51 @@
       "macd": -0.846,
       "signal": -1.6075,
       "supertrend": 165.06,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LTLS",
+      "date": "2026-12-04",
+      "close": 825.0,
+      "change_pct": -1.2,
+      "ema20": 843.03,
+      "macd": -6.8868,
+      "signal": -6.8207,
+      "supertrend": 820.55,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PACK",
+      "date": "2026-12-04",
+      "close": 330.0,
+      "change_pct": -1.2,
+      "ema20": 331.85,
+      "macd": -2.0411,
+      "signal": -4.6087,
+      "supertrend": 315.58,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTRO",
+      "date": "2026-12-04",
+      "close": 2460.0,
+      "change_pct": -1.2,
+      "ema20": 2482.18,
+      "macd": -47.8446,
+      "signal": -98.51,
+      "supertrend": 2389.6,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6521,6 +10316,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "PBSA",
+      "date": "2026-12-04",
+      "close": 320.0,
+      "change_pct": -1.23,
+      "ema20": 305.42,
+      "macd": 4.6155,
+      "signal": 0.5967,
+      "supertrend": 310.4,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PZZA",
+      "date": "2026-12-04",
+      "close": 159.0,
+      "change_pct": -1.24,
+      "ema20": 160.93,
+      "macd": -1.1118,
+      "signal": -1.4009,
+      "supertrend": 163.07,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BUKK",
       "date": "2026-12-04",
       "close": 790.0,
@@ -6534,6 +10359,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTBA",
+      "date": "2026-12-04",
+      "close": 3160.0,
+      "change_pct": -1.25,
+      "ema20": 3070.24,
+      "macd": 18.9057,
+      "signal": -2.8074,
+      "supertrend": 3100.71,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "BMTR",
@@ -6581,6 +10421,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "RMKE",
+      "date": "2026-12-04",
+      "close": 310.0,
+      "change_pct": -1.27,
+      "ema20": 310.14,
+      "macd": -0.3409,
+      "signal": -1.3159,
+      "supertrend": 304.63,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BAYU",
       "date": "2026-12-04",
       "close": 1160.0,
@@ -6594,6 +10449,51 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KOCI",
+      "date": "2026-12-04",
+      "close": 77.0,
+      "change_pct": -1.28,
+      "ema20": 75.89,
+      "macd": 0.8576,
+      "signal": 0.6386,
+      "supertrend": 80.27,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MINA",
+      "date": "2026-12-04",
+      "close": 152.0,
+      "change_pct": -1.3,
+      "ema20": 150.77,
+      "macd": -0.1988,
+      "signal": -1.4671,
+      "supertrend": 149.06,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SOHO",
+      "date": "2026-12-04",
+      "close": 1140.0,
+      "change_pct": -1.3,
+      "ema20": 1137.81,
+      "macd": -2.7422,
+      "signal": -9.9589,
+      "supertrend": 1120.23,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "BJBR",
@@ -6619,6 +10519,21 @@
       "macd": -5.6534,
       "signal": -6.7383,
       "supertrend": 158.25,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SKRN",
+      "date": "2026-12-04",
+      "close": 298.0,
+      "change_pct": -1.32,
+      "ema20": 301.81,
+      "macd": -1.3678,
+      "signal": -2.4021,
+      "supertrend": 309.19,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6656,6 +10571,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MYOR",
+      "date": "2026-12-04",
+      "close": 1480.0,
+      "change_pct": -1.33,
+      "ema20": 1484.05,
+      "macd": 20.2722,
+      "signal": 27.0114,
+      "supertrend": 1512.38,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SPMA",
+      "date": "2026-12-04",
+      "close": 148.0,
+      "change_pct": -1.33,
+      "ema20": 149.57,
+      "macd": -0.6372,
+      "signal": -0.8736,
+      "supertrend": 150.06,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BOLT",
       "date": "2026-12-04",
       "close": 735.0,
@@ -6680,6 +10625,51 @@
       "signal": -8.3916,
       "supertrend": 454.91,
       "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KOBX",
+      "date": "2026-12-04",
+      "close": 146.0,
+      "change_pct": -1.35,
+      "ema20": 147.21,
+      "macd": -0.1105,
+      "signal": -0.067,
+      "supertrend": 144.46,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LABS",
+      "date": "2026-12-04",
+      "close": 145.0,
+      "change_pct": -1.36,
+      "ema20": 137.28,
+      "macd": 3.6539,
+      "signal": 2.2342,
+      "supertrend": 143.77,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MIKA",
+      "date": "2026-12-04",
+      "close": 1440.0,
+      "change_pct": -1.37,
+      "ema20": 1437.32,
+      "macd": 19.5319,
+      "signal": 17.4081,
+      "supertrend": 1492.93,
+      "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
@@ -6731,6 +10721,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "NRCA",
+      "date": "2026-12-04",
+      "close": 416.0,
+      "change_pct": -1.42,
+      "ema20": 418.11,
+      "macd": -1.9258,
+      "signal": -4.6511,
+      "supertrend": 407.16,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "VRNA",
       "date": "2026-12-04",
       "close": 69.0,
@@ -6743,6 +10748,66 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KLAS",
+      "date": "2026-12-04",
+      "close": 69.0,
+      "change_pct": -1.43,
+      "ema20": 71.07,
+      "macd": -0.8717,
+      "signal": -0.6244,
+      "supertrend": 71.59,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MKPI",
+      "date": "2026-12-04",
+      "close": 17025.0,
+      "change_pct": -1.45,
+      "ema20": 17975.67,
+      "macd": -377.401,
+      "signal": -356.6782,
+      "supertrend": 16925.97,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PDES",
+      "date": "2026-12-04",
+      "close": 272.0,
+      "change_pct": -1.45,
+      "ema20": 288.48,
+      "macd": -10.8504,
+      "signal": -12.3856,
+      "supertrend": 282.54,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PJAA",
+      "date": "2026-12-04",
+      "close": 408.0,
+      "change_pct": -1.45,
+      "ema20": 411.82,
+      "macd": -1.2558,
+      "signal": -1.6787,
+      "supertrend": 420.4,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -6761,6 +10826,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MDKA",
+      "date": "2026-12-04",
+      "close": 2010.0,
+      "change_pct": -1.47,
+      "ema20": 1974.02,
+      "macd": -11.5475,
+      "signal": -45.8493,
+      "supertrend": 1965.67,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PKPK",
+      "date": "2026-12-04",
+      "close": 6700.0,
+      "change_pct": -1.47,
+      "ema20": 6743.48,
+      "macd": 50.796,
+      "signal": 72.0951,
+      "supertrend": 6908.02,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "FILM",
       "date": "2026-12-04",
       "close": 266.0,
@@ -6769,6 +10864,21 @@
       "macd": -18.6246,
       "signal": -22.7838,
       "supertrend": 263.7,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PSAB",
+      "date": "2026-12-04",
+      "close": 400.0,
+      "change_pct": -1.48,
+      "ema20": 405.82,
+      "macd": -5.8284,
+      "signal": -8.5479,
+      "supertrend": 394.57,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6791,6 +10901,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "PPRE",
+      "date": "2026-12-04",
+      "close": 65.0,
+      "change_pct": -1.52,
+      "ema20": 68.65,
+      "macd": -1.0242,
+      "signal": -1.135,
+      "supertrend": 68.12,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BESS",
       "date": "2026-12-04",
       "close": 640.0,
@@ -6799,6 +10924,21 @@
       "macd": -7.238,
       "signal": -7.5287,
       "supertrend": 670.8,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTEL",
+      "date": "2026-12-04",
+      "close": 254.0,
+      "change_pct": -1.55,
+      "ema20": 290.06,
+      "macd": -22.4318,
+      "signal": -24.8109,
+      "supertrend": 269.26,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6881,6 +11021,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SIPD",
+      "date": "2026-12-04",
+      "close": 610.0,
+      "change_pct": -1.61,
+      "ema20": 618.74,
+      "macd": -3.2036,
+      "signal": -5.838,
+      "supertrend": 630.91,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "DMMX",
       "date": "2026-12-04",
       "close": 120.0,
@@ -6889,6 +11044,21 @@
       "macd": -2.9999,
       "signal": -3.6984,
       "supertrend": 125.67,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMGA",
+      "date": "2026-12-04",
+      "close": 60.0,
+      "change_pct": -1.64,
+      "ema20": 62.55,
+      "macd": -1.8002,
+      "signal": -2.1981,
+      "supertrend": 61.6,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6941,6 +11111,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "PSKT",
+      "date": "2026-12-04",
+      "close": 230.0,
+      "change_pct": -1.71,
+      "ema20": 221.22,
+      "macd": 6.8136,
+      "signal": 7.6467,
+      "supertrend": 234.23,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "VISI",
       "date": "2026-12-04",
       "close": 570.0,
@@ -6949,6 +11134,51 @@
       "macd": -18.2577,
       "signal": -31.3132,
       "supertrend": 534.35,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MLPL",
+      "date": "2026-12-04",
+      "close": 57.0,
+      "change_pct": -1.72,
+      "ema20": 56.92,
+      "macd": -0.4014,
+      "signal": -1.0115,
+      "supertrend": 54.99,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KKGI",
+      "date": "2026-12-04",
+      "close": 338.0,
+      "change_pct": -1.74,
+      "ema20": 315.32,
+      "macd": 11.1039,
+      "signal": 8.5011,
+      "supertrend": 329.37,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NICL",
+      "date": "2026-12-04",
+      "close": 226.0,
+      "change_pct": -1.74,
+      "ema20": 226.59,
+      "macd": -4.8434,
+      "signal": -8.7932,
+      "supertrend": 218.12,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -6971,6 +11201,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MCOR",
+      "date": "2026-12-04",
+      "close": 56.0,
+      "change_pct": -1.75,
+      "ema20": 57.1,
+      "macd": -0.3332,
+      "signal": -0.3228,
+      "supertrend": 57.67,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "INTD",
       "date": "2026-12-04",
       "close": 222.0,
@@ -6981,6 +11226,21 @@
       "supertrend": 235.16,
       "ema_up": false,
       "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PNLF",
+      "date": "2026-12-04",
+      "close": 166.0,
+      "change_pct": -1.78,
+      "ema20": 168.52,
+      "macd": 0.1322,
+      "signal": 0.0807,
+      "supertrend": 172.32,
+      "ema_up": false,
+      "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -7013,6 +11273,21 @@
       "macd_bullish": false,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MAIN",
+      "date": "2026-12-04",
+      "close": 545.0,
+      "change_pct": -1.8,
+      "ema20": 554.38,
+      "macd": -3.0378,
+      "signal": -4.032,
+      "supertrend": 543.04,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
     },
     {
@@ -7061,6 +11336,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MLPT",
+      "date": "2026-12-04",
+      "close": 322.0,
+      "change_pct": -1.83,
+      "ema20": 371.55,
+      "macd": -39.5064,
+      "signal": -49.925,
+      "supertrend": 330.49,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "HRME",
       "date": "2026-12-04",
       "close": 53.0,
@@ -7076,6 +11366,51 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "PGUN",
+      "date": "2026-12-04",
+      "close": 7950.0,
+      "change_pct": -1.85,
+      "ema20": 8190.19,
+      "macd": -58.2565,
+      "signal": -38.7308,
+      "supertrend": 8223.45,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PWON",
+      "date": "2026-12-04",
+      "close": 318.0,
+      "change_pct": -1.85,
+      "ema20": 300.77,
+      "macd": 12.4162,
+      "signal": 10.9714,
+      "supertrend": 313.74,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SDMU",
+      "date": "2026-12-04",
+      "close": 53.0,
+      "change_pct": -1.85,
+      "ema20": 54.64,
+      "macd": -0.5725,
+      "signal": -0.6572,
+      "supertrend": 52.86,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "GUNA",
       "date": "2026-12-04",
       "close": 210.0,
@@ -7086,6 +11421,21 @@
       "supertrend": 207.78,
       "ema_up": false,
       "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KKES",
+      "date": "2026-12-04",
+      "close": 52.0,
+      "change_pct": -1.89,
+      "ema20": 53.34,
+      "macd": -0.6911,
+      "signal": -1.0258,
+      "supertrend": 50.94,
+      "ema_up": false,
+      "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
@@ -7134,6 +11484,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NIKL",
+      "date": "2026-12-04",
+      "close": 152.0,
+      "change_pct": -1.94,
+      "ema20": 148.64,
+      "macd": 0.5611,
+      "signal": -0.9387,
+      "supertrend": 148.71,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "AWAN",
@@ -7241,6 +11606,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "NASI",
+      "date": "2026-12-04",
+      "close": 189.0,
+      "change_pct": -2.07,
+      "ema20": 166.11,
+      "macd": 12.1413,
+      "signal": 9.355,
+      "supertrend": 178.48,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "GIAA",
       "date": "2026-12-04",
       "close": 47.0,
@@ -7346,6 +11726,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MOLI",
+      "date": "2026-12-04",
+      "close": 270.0,
+      "change_pct": -2.17,
+      "ema20": 284.99,
+      "macd": -13.2471,
+      "signal": -15.9831,
+      "supertrend": 262.46,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "HRTA",
       "date": "2026-12-04",
       "close": 1340.0,
@@ -7358,6 +11753,21 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SMRA",
+      "date": "2026-12-04",
+      "close": 268.0,
+      "change_pct": -2.19,
+      "ema20": 274.94,
+      "macd": 3.7177,
+      "signal": 5.8178,
+      "supertrend": 278.92,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -7389,6 +11799,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SOFA",
+      "date": "2026-12-04",
+      "close": 177.0,
+      "change_pct": -2.21,
+      "ema20": 170.9,
+      "macd": 5.2633,
+      "signal": 3.4601,
+      "supertrend": 176.84,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "BACA",
@@ -7444,6 +11869,81 @@
       "macd": 23.3163,
       "signal": 10.2448,
       "supertrend": 4234.57,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KJEN",
+      "date": "2026-12-04",
+      "close": 129.0,
+      "change_pct": -2.27,
+      "ema20": 124.9,
+      "macd": 3.0318,
+      "signal": 2.4992,
+      "supertrend": 120.89,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "POWR",
+      "date": "2026-12-04",
+      "close": 860.0,
+      "change_pct": -2.27,
+      "ema20": 914.98,
+      "macd": -15.1964,
+      "signal": -9.9337,
+      "supertrend": 898.45,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "ROCK",
+      "date": "2026-12-04",
+      "close": 1935.0,
+      "change_pct": -2.27,
+      "ema20": 2005.95,
+      "macd": -22.3723,
+      "signal": -22.7425,
+      "supertrend": 2012.1,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SOSS",
+      "date": "2026-12-04",
+      "close": 645.0,
+      "change_pct": -2.27,
+      "ema20": 668.4,
+      "macd": -7.7159,
+      "signal": -14.6012,
+      "supertrend": 644.42,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MNCN",
+      "date": "2026-12-04",
+      "close": 85.0,
+      "change_pct": -2.3,
+      "ema20": 82.78,
+      "macd": 0.8652,
+      "signal": -0.6487,
+      "supertrend": 84.04,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -7556,6 +12056,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SRSN",
+      "date": "2026-12-04",
+      "close": 84.0,
+      "change_pct": -2.33,
+      "ema20": 89.67,
+      "macd": -3.9187,
+      "signal": -4.8469,
+      "supertrend": 81.85,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "AGAR",
       "date": "2026-12-04",
       "close": 1250.0,
@@ -7601,6 +12116,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SMBR",
+      "date": "2026-12-04",
+      "close": 125.0,
+      "change_pct": -2.34,
+      "ema20": 123.74,
+      "macd": 0.6295,
+      "signal": -0.3463,
+      "supertrend": 120.54,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PART",
+      "date": "2026-12-04",
+      "close": 83.0,
+      "change_pct": -2.35,
+      "ema20": 86.26,
+      "macd": -3.098,
+      "signal": -4.2247,
+      "supertrend": 78.6,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "BBHI",
       "date": "2026-12-04",
       "close": 620.0,
@@ -7614,6 +12159,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "SMLE",
+      "date": "2026-12-04",
+      "close": 124.0,
+      "change_pct": -2.36,
+      "ema20": 142.42,
+      "macd": -16.3022,
+      "signal": -21.0076,
+      "supertrend": 121.74,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "INDY",
@@ -7631,6 +12191,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "KRYA",
+      "date": "2026-12-04",
+      "close": 41.0,
+      "change_pct": -2.38,
+      "ema20": 41.96,
+      "macd": -0.4532,
+      "signal": -0.6767,
+      "supertrend": 40.15,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PNGO",
+      "date": "2026-12-04",
+      "close": 3260.0,
+      "change_pct": -2.4,
+      "ema20": 3313.98,
+      "macd": 14.2895,
+      "signal": 15.7253,
+      "supertrend": 3385.29,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "STTP",
       "date": "2026-12-04",
       "close": 8100.0,
@@ -7639,6 +12229,66 @@
       "macd": -12.3836,
       "signal": -3.7324,
       "supertrend": 8276.39,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MTMH",
+      "date": "2026-12-04",
+      "close": 805.0,
+      "change_pct": -2.42,
+      "ema20": 829.12,
+      "macd": -11.2221,
+      "signal": -12.7379,
+      "supertrend": 832.62,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NICE",
+      "date": "2026-12-04",
+      "close": 242.0,
+      "change_pct": -2.42,
+      "ema20": 247.39,
+      "macd": -2.4258,
+      "signal": -4.1532,
+      "supertrend": 237.47,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LAND",
+      "date": "2026-12-04",
+      "close": 40.0,
+      "change_pct": -2.44,
+      "ema20": 40.73,
+      "macd": -0.1144,
+      "signal": -0.2458,
+      "supertrend": 39.5,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LPKR",
+      "date": "2026-12-04",
+      "close": 40.0,
+      "change_pct": -2.44,
+      "ema20": 41.43,
+      "macd": -0.5591,
+      "signal": -0.4982,
+      "supertrend": 41.61,
       "ema_up": false,
       "macd_bullish": false,
       "macd_cross_recent": false,
@@ -7661,6 +12311,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "PNIN",
+      "date": "2026-12-04",
+      "close": 595.0,
+      "change_pct": -2.46,
+      "ema20": 585.2,
+      "macd": 5.0133,
+      "signal": 1.6744,
+      "supertrend": 625.9,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "COCO",
       "date": "2026-12-04",
       "close": 79.0,
@@ -7674,6 +12339,36 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MPOW",
+      "date": "2026-12-04",
+      "close": 79.0,
+      "change_pct": -2.47,
+      "ema20": 80.25,
+      "macd": 0.0584,
+      "signal": -0.0815,
+      "supertrend": 82.85,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SOCI",
+      "date": "2026-12-04",
+      "close": 394.0,
+      "change_pct": -2.48,
+      "ema20": 403.43,
+      "macd": -8.1519,
+      "signal": -13.2407,
+      "supertrend": 391.51,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "WIRG",
@@ -7699,6 +12394,21 @@
       "macd": -7.0311,
       "signal": -4.6372,
       "supertrend": 125.18,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KLBF",
+      "date": "2026-12-04",
+      "close": 775.0,
+      "change_pct": -2.52,
+      "ema20": 782.19,
+      "macd": 9.4903,
+      "signal": 12.6465,
+      "supertrend": 804.3,
       "ema_up": false,
       "macd_bullish": false,
       "macd_cross_recent": false,
@@ -7751,6 +12461,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "MKTR",
+      "date": "2026-12-04",
+      "close": 113.0,
+      "change_pct": -2.59,
+      "ema20": 114.35,
+      "macd": -0.2811,
+      "signal": -0.4072,
+      "supertrend": 110.21,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "DEFI",
       "date": "2026-12-04",
       "close": 75.0,
@@ -7794,6 +12519,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LEAD",
+      "date": "2026-12-04",
+      "close": 74.0,
+      "change_pct": -2.63,
+      "ema20": 72.89,
+      "macd": 0.2436,
+      "signal": -0.588,
+      "supertrend": 71.43,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "INCO",
@@ -7841,6 +12581,96 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "PNBS",
+      "date": "2026-12-04",
+      "close": 36.0,
+      "change_pct": -2.7,
+      "ema20": 36.79,
+      "macd": -0.2311,
+      "signal": -0.3084,
+      "supertrend": 35.5,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RELF",
+      "date": "2026-12-04",
+      "close": 36.0,
+      "change_pct": -2.7,
+      "ema20": 34.68,
+      "macd": 0.6735,
+      "signal": 0.54,
+      "supertrend": 32.97,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KDTN",
+      "date": "2026-12-04",
+      "close": 284.0,
+      "change_pct": -2.74,
+      "ema20": 242.87,
+      "macd": 7.0797,
+      "signal": -3.2921,
+      "supertrend": 263.09,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NCKL",
+      "date": "2026-12-04",
+      "close": 710.0,
+      "change_pct": -2.74,
+      "ema20": 729.09,
+      "macd": -4.7981,
+      "signal": -6.8104,
+      "supertrend": 745.28,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MSIN",
+      "date": "2026-12-04",
+      "close": 106.0,
+      "change_pct": -2.75,
+      "ema20": 104.63,
+      "macd": -0.6352,
+      "signal": -2.6897,
+      "supertrend": 101.13,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PICO",
+      "date": "2026-12-04",
+      "close": 141.0,
+      "change_pct": -2.76,
+      "ema20": 131.02,
+      "macd": 4.4948,
+      "signal": 1.9291,
+      "supertrend": 130.37,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "BBKP",
       "date": "2026-12-04",
       "close": 35.0,
@@ -7871,6 +12701,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SKLT",
+      "date": "2026-12-04",
+      "close": 175.0,
+      "change_pct": -2.78,
+      "ema20": 177.6,
+      "macd": -0.751,
+      "signal": -1.072,
+      "supertrend": 171.79,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "JSPT",
       "date": "2026-12-04",
       "close": 1215.0,
@@ -7884,6 +12729,36 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SONA",
+      "date": "2026-12-04",
+      "close": 2070.0,
+      "change_pct": -2.82,
+      "ema20": 2211.45,
+      "macd": -74.9223,
+      "signal": -78.9949,
+      "supertrend": 2166.15,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MHKI",
+      "date": "2026-12-04",
+      "close": 103.0,
+      "change_pct": -2.83,
+      "ema20": 100.62,
+      "macd": 1.3026,
+      "signal": 0.4668,
+      "supertrend": 99.69,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "BBYB",
@@ -7916,6 +12791,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MDLN",
+      "date": "2026-12-04",
+      "close": 34.0,
+      "change_pct": -2.86,
+      "ema20": 35.08,
+      "macd": 0.0498,
+      "signal": 0.0651,
+      "supertrend": 33.81,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "HELI",
       "date": "2026-12-04",
       "close": 202.0,
@@ -7944,6 +12834,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "MGLV",
+      "date": "2026-12-04",
+      "close": 5875.0,
+      "change_pct": -2.89,
+      "ema20": 7050.54,
+      "macd": -789.7674,
+      "signal": -867.9056,
+      "supertrend": 6228.32,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "IKAN",
@@ -8021,6 +12926,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "KRAS",
+      "date": "2026-12-04",
+      "close": 198.0,
+      "change_pct": -2.94,
+      "ema20": 177.62,
+      "macd": 7.318,
+      "signal": 2.3232,
+      "supertrend": 189.48,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "IFSH",
       "date": "2026-12-04",
       "close": 815.0,
@@ -8044,6 +12964,36 @@
       "macd": -1.2311,
       "signal": -4.1309,
       "supertrend": 121.56,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "KIOS",
+      "date": "2026-12-04",
+      "close": 64.0,
+      "change_pct": -3.03,
+      "ema20": 64.94,
+      "macd": -0.1815,
+      "signal": -0.3405,
+      "supertrend": 67.14,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MEJA",
+      "date": "2026-12-04",
+      "close": 94.0,
+      "change_pct": -3.09,
+      "ema20": 92.36,
+      "macd": -0.5537,
+      "signal": -1.7446,
+      "supertrend": 89.54,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -8126,6 +13076,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "POLI",
+      "date": "2026-12-04",
+      "close": 605.0,
+      "change_pct": -3.2,
+      "ema20": 649.86,
+      "macd": -23.3269,
+      "signal": -25.7522,
+      "supertrend": 630.53,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "ADMG",
       "date": "2026-12-04",
       "close": 181.0,
@@ -8171,6 +13136,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "OILS",
+      "date": "2026-12-04",
+      "close": 230.0,
+      "change_pct": -3.36,
+      "ema20": 246.86,
+      "macd": -7.2205,
+      "signal": -7.8798,
+      "supertrend": 245.16,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "DPUM",
       "date": "2026-12-04",
       "close": 86.0,
@@ -8184,6 +13164,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SLIS",
+      "date": "2026-12-04",
+      "close": 57.0,
+      "change_pct": -3.39,
+      "ema20": 56.79,
+      "macd": 0.4085,
+      "signal": 0.0585,
+      "supertrend": 56.43,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "BANK",
@@ -8246,6 +13241,36 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "LION",
+      "date": "2026-12-04",
+      "close": 268.0,
+      "change_pct": -3.6,
+      "ema20": 260.39,
+      "macd": 4.3717,
+      "signal": 2.5364,
+      "supertrend": 256.94,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "LMAX",
+      "date": "2026-12-04",
+      "close": 80.0,
+      "change_pct": -3.61,
+      "ema20": 77.1,
+      "macd": 0.0462,
+      "signal": -1.2111,
+      "supertrend": 74.55,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "BRMS",
       "date": "2026-12-04",
       "close": 308.0,
@@ -8258,6 +13283,21 @@
       "macd_bullish": true,
       "macd_cross_recent": false,
       "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PTSP",
+      "date": "2026-12-04",
+      "close": 1795.0,
+      "change_pct": -3.75,
+      "ema20": 2117.3,
+      "macd": -59.4656,
+      "signal": 1.7558,
+      "supertrend": 2019.99,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
     },
     {
@@ -8321,6 +13361,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "RMKO",
+      "date": "2026-12-04",
+      "close": 171.0,
+      "change_pct": -3.93,
+      "ema20": 175.54,
+      "macd": -3.2384,
+      "signal": -4.5537,
+      "supertrend": 165.96,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "VAST",
       "date": "2026-12-04",
       "close": 97.0,
@@ -8334,6 +13389,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "PBRX",
+      "date": "2026-12-04",
+      "close": 24.0,
+      "change_pct": -4.0,
+      "ema20": 23.82,
+      "macd": 0.2325,
+      "signal": 0.1848,
+      "supertrend": 23.04,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
       "ticker": "IMPC",
@@ -8381,6 +13451,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "KIJA",
+      "date": "2026-12-04",
+      "close": 115.0,
+      "change_pct": -4.17,
+      "ema20": 114.19,
+      "macd": -0.504,
+      "signal": -1.865,
+      "supertrend": 111.45,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "TOBA",
       "date": "2026-12-04",
       "close": 412.0,
@@ -8389,6 +13474,51 @@
       "macd": 7.3643,
       "signal": 0.0864,
       "supertrend": 389.83,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "PANI",
+      "date": "2026-12-04",
+      "close": 3180.0,
+      "change_pct": -4.22,
+      "ema20": 3558.8,
+      "macd": -150.5583,
+      "signal": -153.8791,
+      "supertrend": 3378.51,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RIGS",
+      "date": "2026-12-04",
+      "close": 560.0,
+      "change_pct": -4.27,
+      "ema20": 578.81,
+      "macd": -1.8859,
+      "signal": -2.1133,
+      "supertrend": 592.43,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "KBLV",
+      "date": "2026-12-04",
+      "close": 87.0,
+      "change_pct": -4.4,
+      "ema20": 86.9,
+      "macd": 0.9464,
+      "signal": 0.6027,
+      "supertrend": 85.38,
       "ema_up": true,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -8441,6 +13571,21 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "PAMG",
+      "date": "2026-12-04",
+      "close": 42.0,
+      "change_pct": -4.55,
+      "ema20": 42.21,
+      "macd": 0.0199,
+      "signal": -0.2221,
+      "supertrend": 40.83,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "UDNG",
       "date": "2026-12-04",
       "close": 250.0,
@@ -8471,6 +13616,36 @@
       "status": "BULLISH TREND — LATE SIGNAL"
     },
     {
+      "ticker": "MDIA",
+      "date": "2026-12-04",
+      "close": 62.0,
+      "change_pct": -4.62,
+      "ema20": 68.9,
+      "macd": -4.2975,
+      "signal": -5.6113,
+      "supertrend": 67.5,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "SOTS",
+      "date": "2026-12-04",
+      "close": 610.0,
+      "change_pct": -4.69,
+      "ema20": 639.8,
+      "macd": 3.7996,
+      "signal": 9.8661,
+      "supertrend": 661.99,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "ARTA",
       "date": "2026-12-04",
       "close": 2430.0,
@@ -8484,6 +13659,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "RBMS",
+      "date": "2026-12-04",
+      "close": 40.0,
+      "change_pct": -4.76,
+      "ema20": 42.15,
+      "macd": -0.3279,
+      "signal": -0.2469,
+      "supertrend": 43.47,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "DGIK",
@@ -8514,6 +13704,21 @@
       "macd_cross_recent": false,
       "supertrend_bullish": true,
       "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "NTBK",
+      "date": "2026-12-04",
+      "close": 56.0,
+      "change_pct": -5.08,
+      "ema20": 55.37,
+      "macd": 2.1434,
+      "signal": 2.1544,
+      "supertrend": 55.8,
+      "ema_up": true,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "NOT QUALIFIED"
     },
     {
       "ticker": "UVCR",
@@ -8561,6 +13766,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "POLU",
+      "date": "2026-12-04",
+      "close": 8100.0,
+      "change_pct": -5.54,
+      "ema20": 8889.83,
+      "macd": -351.1687,
+      "signal": -427.2733,
+      "supertrend": 8450.17,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "DADA",
       "date": "2026-12-04",
       "close": 17.0,
@@ -8569,6 +13789,36 @@
       "macd": -0.4926,
       "signal": -0.5831,
       "supertrend": 18.96,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "MIRA",
+      "date": "2026-12-04",
+      "close": 17.0,
+      "change_pct": -5.56,
+      "ema20": 18.31,
+      "macd": -0.4265,
+      "signal": -0.4535,
+      "supertrend": 18.74,
+      "ema_up": false,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "NEST",
+      "date": "2026-12-04",
+      "close": 268.0,
+      "change_pct": -5.63,
+      "ema20": 372.34,
+      "macd": -63.0806,
+      "signal": -67.9313,
+      "supertrend": 291.18,
       "ema_up": false,
       "macd_bullish": true,
       "macd_cross_recent": false,
@@ -8621,6 +13871,51 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "SPRE",
+      "date": "2026-12-04",
+      "close": 88.0,
+      "change_pct": -6.38,
+      "ema20": 76.89,
+      "macd": 5.59,
+      "signal": 3.5914,
+      "supertrend": 99.39,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "RONY",
+      "date": "2026-12-04",
+      "close": 1210.0,
+      "change_pct": -6.56,
+      "ema20": 1164.43,
+      "macd": -0.7321,
+      "signal": -18.9838,
+      "supertrend": 1116.64,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
+      "ticker": "OMRE",
+      "date": "2026-12-04",
+      "close": 965.0,
+      "change_pct": -6.76,
+      "ema20": 948.15,
+      "macd": 18.1846,
+      "signal": 16.4301,
+      "supertrend": 902.36,
+      "ema_up": true,
+      "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": true,
+      "status": "BULLISH TREND — LATE SIGNAL"
+    },
+    {
       "ticker": "AIMS",
       "date": "2026-12-04",
       "close": 550.0,
@@ -8661,6 +13956,21 @@
       "supertrend": 10420.98,
       "ema_up": false,
       "macd_bullish": true,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
+      "ticker": "LIFE",
+      "date": "2026-12-04",
+      "close": 8575.0,
+      "change_pct": -6.79,
+      "ema20": 9385.86,
+      "macd": -143.0907,
+      "signal": -60.9979,
+      "supertrend": 9320.89,
+      "ema_up": false,
+      "macd_bullish": false,
       "macd_cross_recent": false,
       "supertrend_bullish": false,
       "status": "NOT QUALIFIED"
@@ -8726,6 +14036,21 @@
       "status": "NOT QUALIFIED"
     },
     {
+      "ticker": "PPGL",
+      "date": "2026-12-04",
+      "close": 114.0,
+      "change_pct": -8.06,
+      "ema20": 210.33,
+      "macd": -36.6399,
+      "signal": -25.5306,
+      "supertrend": 131.32,
+      "ema_up": false,
+      "macd_bullish": false,
+      "macd_cross_recent": false,
+      "supertrend_bullish": false,
+      "status": "NOT QUALIFIED"
+    },
+    {
       "ticker": "EURO",
       "date": "2026-12-04",
       "close": 740.0,
@@ -8756,1426 +14081,5 @@
       "status": "NOT QUALIFIED"
     }
   ],
-  "errors": [
-    {
-      "ticker": "KAYU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KBLI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KBAG.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KBLM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KBLV.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KBRI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KDSI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KDTN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KEEN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KEJU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KETR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KIAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KICI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KIJA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KING.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KINO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KIOS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KJEN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KKES.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KKGI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KLAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KLBF.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KLIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KMDS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KMTR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KOBX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KOCI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KOIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KOKA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KONI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KOPI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KOTA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KPIG.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KRAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KREN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KRYA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KSIX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "KUAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LABA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LABS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LAJU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LAND.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LAPD.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LCGP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LCKM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LEAD.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LFLO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LIFE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LINK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LION.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LIVE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LMAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LMAX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LMPI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LMSH.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LOPI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPCK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPKR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPGI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPLI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPPF.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LPPS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LRNA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LTLS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LSIP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LUCK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "LUCY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MABA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAGP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAHA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MANG.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAPA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAPB.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAPI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MARI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MARK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MASB.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAXI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MAYA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MBAP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MBSS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MBMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MBTO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MCOL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MCAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MCOR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MDIY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MDIA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MDKA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MDKI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MDLN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MDRN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MEDC.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MEDS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MEGA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MEJA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MENN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MERK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MFMI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "META.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MGLV.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MGNA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MGRO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MHKI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MICE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MIDI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MIKA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MINA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MIRA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MITI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MKAP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MKNT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MKPI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MKTR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MLBI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MLIA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MLPL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MLPT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MMIX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MMLP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MNCN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MOLI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MORA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MPIX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MPMX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MPOW.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MPPA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MPRO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MPXL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MRAT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MREI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MSIE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MSIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MSJA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MSKY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MSTI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTDL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTEL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTFN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTMH.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTLA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTPS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTRA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTWI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MTSM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MUTU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MYOH.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MYOR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NAIK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NANO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "MYTX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NASA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NASI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NATO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NAYZ.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NCKL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NELY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NEST.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NETV.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NFCX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NICE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NICK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NICL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NIKL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NINE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NIRO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NISP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NOBU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NPGF.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NRCA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NSSS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NTBK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NUSA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "NZIA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OASA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OBMD.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OBAT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OCAP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OILS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OKAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OLIV.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OMED.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OMRE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "OPMS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PACK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PADA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PADI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PALM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PAMG.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PANI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PANR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PANS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PART.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PBID.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PBRX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PBSA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PCAR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PDES.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PDPP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PEGE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PEHA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PEVE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PGAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PGEO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PGJO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PGUN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PGLI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PICO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PIPA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PJAA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PKPK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PLAN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PLAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PLIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PMMP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PMJS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PNBN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PNBS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PNGO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PNIN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PNLF.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PNSE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POLA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POLI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POLL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POLU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POLY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POOL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PORT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POSA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "POWR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PPGL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PPRI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PPRE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PPRO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PRAY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PRDA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PRIM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PSAB.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PSDN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PSGO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PSKT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PSSI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTBA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTDU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTIS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTMP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTMR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTPP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTPS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTPW.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTRO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTSN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PTSP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PUDP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PURA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PURE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PURI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PWON.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PYFA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "PZZA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RAAM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RAFI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RAJA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RALS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RANC.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RATU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RBMS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RCCC.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RDTX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "REAL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RELF.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RELI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RGAS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RICY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RIGS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RIMO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RISE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RMKE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RMKO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "ROCK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RODA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RONY.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "ROTI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RSCH.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RSGK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RUIS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "RUNS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SAFE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SAGE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SAME.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SAMF.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SAPX.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SATU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SBAT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SBMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SCCO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SCMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SCNP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SCPI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SDMU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SDPC.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SDRA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SEMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SGER.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SFAN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SGRO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SHIP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SHID.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SICO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SIDO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SILO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SIMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SIMP.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SINI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SIPD.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SKBM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SKLT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SKRN.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SKYB.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SLIS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMAR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMCB.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMBR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMDM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMDR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMGA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMGR.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMIL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMKL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMKM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMLE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMMT.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMRA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMRU.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SMSM.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SNLK.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOCI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOFA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOHO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SONA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOLA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOSS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOTS.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SOUL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SPMA.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SPRE.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SPTO.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SQMI.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SRAJ.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SRIL.JK",
-      "error": "IDX Edge HTTP 502"
-    },
-    {
-      "ticker": "SRSN.JK",
-      "error": "IDX Edge HTTP 502"
-    }
-  ]
+  "errors": []
 }
