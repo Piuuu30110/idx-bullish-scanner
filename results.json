@@ -3,8 +3,8 @@
   "market_data_date": "2026-12-04",
   "universe_source": "retry failed only: 355 ticker",
   "universe_fetched_at": "2026-12-05T14:26:09.642828+07:00",
-  "universe_count": 938,
-  "total_tickers": 938,
+  "universe_count": 942,
+  "total_tickers": 942,
   "successful": 942,
   "failed": 0,
   "strong_bullish": [
