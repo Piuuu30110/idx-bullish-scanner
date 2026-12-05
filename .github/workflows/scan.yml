@@ -2,6 +2,17 @@ name: IDX Daily Bullish Scan
 
 on:
   workflow_dispatch:
+    inputs:
+      scan_tickers:
+        description: "Opsional: daftar ticker uji dipisahkan koma (contoh BBCA,BBRI). Kosongkan untuk semua ticker."
+        required: false
+        type: string
+        default: ""
+      retry_failed_only:
+        description: "Ulangi hanya ticker yang gagal dari results.json sebelumnya (jangan isi scan_tickers)."
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "0 9 * * 1-5"
 
@@ -26,6 +37,10 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run scanner
+        env:
+          IDX_EDGE_API_KEY: ${{ secrets.IDX_EDGE_API_KEY }}
+          SCAN_TICKERS: ${{ github.event.inputs.scan_tickers }}
+          RETRY_FAILED_ONLY: ${{ github.event.inputs.retry_failed_only }}
         run: python scanner.py
 
       - name: Commit updated scan results
