@@ -8,10 +8,11 @@ import pandas as pd
 import requests
 
 WIB = ZoneInfo("Asia/Jakarta")
-MAX_WORKERS = 3
+MAX_WORKERS = 2
 TICKER_FILE = "tickers.txt"
 API_BASE_URL = "https://stock.arjum.com"
 API_KEY = __import__("os").getenv("IDX_EDGE_API_KEY", "").strip()
+REQUEST_GAP_SECONDS = 1.2
 
 
 def fetch_idx_tickers():
@@ -107,12 +108,19 @@ def fetch_history(ticker):
         raise RuntimeError("GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
 
     code = ticker.replace(".JK", "").strip().upper()
+    # Small delay reduces burst pressure on the free API tier.
+    time.sleep(REQUEST_GAP_SECONDS)
     response = requests.get(
         f"{API_BASE_URL}/api/history/{code}",
         headers={"X-API-Key": API_KEY, "Accept": "application/json"},
         timeout=30,
     )
-    response.raise_for_status()
+    if response.status_code >= 400:
+        detail = (response.text or "").replace("\\n", " ").strip()[:180]
+        raise requests.HTTPError(
+            f"IDX Edge HTTP {response.status_code}: {detail}",
+            response=response,
+        )
     payload = response.json()
 
     rows = payload.get("rows") if isinstance(payload, dict) else None
@@ -232,6 +240,31 @@ def main():
         raise RuntimeError("GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
     print(f"Universe dimuat: {len(tickers)} ticker dari {universe_source}")
 
+    import os
+    retry_failed_only = os.getenv("RETRY_FAILED_ONLY", "").strip().lower() in ("1", "true", "yes")
+    previous_results = {}
+    if retry_failed_only:
+        try:
+            with open("results.json", "r", encoding="utf-8") as previous_file:
+                previous_output = json.load(previous_file)
+            previous_results = {
+                item["ticker"]: item for item in previous_output.get("results", [])
+                if isinstance(item, dict) and item.get("ticker")
+            }
+            failed_before = [
+                item.get("ticker", "").strip().upper()
+                for item in previous_output.get("errors", [])
+                if isinstance(item, dict) and item.get("ticker")
+            ]
+            failed_before = [ticker if ticker.endswith(".JK") else f"{ticker}.JK" for ticker in failed_before]
+            if not failed_before:
+                raise RuntimeError("Tidak ada ticker gagal pada results.json untuk diulang.")
+            tickers = sorted(set(failed_before))
+            universe_source = f"retry failed only: {len(tickers)} ticker"
+            print(f"Mode retry aktif: hanya {len(tickers)} ticker yang sebelumnya gagal.")
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Gagal membaca hasil sebelumnya untuk retry: {exc}") from exc
+
     results, errors = [], []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         futures = {
@@ -255,7 +288,22 @@ def main():
                     f"berhasil {len(results)} | gagal {len(errors)}"
                 )
 
-    success_rate = len(results) / max(len(tickers), 1)
+    if retry_failed_only:
+        # Preserve earlier successful scans; replace only tickers retried successfully.
+        merged = dict(previous_results)
+        for item in results:
+            merged[item["ticker"]] = item
+        results = list(merged.values())
+        # Keep only the prior failures that still failed during this retry.
+        still_failed = {item["ticker"]: item for item in errors}
+        errors = list(still_failed.values())
+        output_universe_count = int(previous_output.get("universe_count", len(results) + len(errors)))
+        output_total_tickers = int(previous_output.get("total_tickers", output_universe_count))
+    else:
+        output_universe_count = len(tickers)
+        output_total_tickers = len(tickers)
+
+    success_rate = len(results) / max(len(results) + len(errors), 1)
     if success_rate < 0.50:
         print("ERROR: kurang dari 50% data berhasil. Hasil lama dipertahankan.")
         raise SystemExit(1)
@@ -274,8 +322,8 @@ def main():
         "market_data_date": max((item["date"] for item in results), default=""),
         "universe_source": universe_source,
         "universe_fetched_at": now.isoformat(),
-        "universe_count": len(tickers),
-        "total_tickers": len(tickers),
+        "universe_count": output_universe_count,
+        "total_tickers": output_total_tickers,
         "successful": len(results),
         "failed": len(errors),
         "strong_bullish": sum(
