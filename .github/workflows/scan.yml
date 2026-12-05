@@ -8,6 +8,11 @@ on:
         required: false
         type: string
         default: ""
+      retry_failed_only:
+        description: "Ulangi hanya ticker yang gagal dari results.json sebelumnya (jangan isi scan_tickers)."
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "45 9 * * 1-5"
 
@@ -35,6 +40,7 @@ jobs:
         env:
           IDX_EDGE_API_KEY: ${{ secrets.IDX_EDGE_API_KEY }}
           SCAN_TICKERS: ${{ github.event.inputs.scan_tickers }}
+          RETRY_FAILED_ONLY: ${{ github.event.inputs.retry_failed_only }}
         run: python scanner.py
 
       - name: Commit updated scan results
