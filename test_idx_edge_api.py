@@ -1,11 +1,15 @@
 import json
 import os
 import sys
+from datetime import date, timedelta
+
+import pandas as pd
 import requests
 
 BASE_URL = "https://stock.arjum.com"
 TICKERS = ["BBCA", "BBRI", "BMRI", "TLKM", "ASII"]
 API_KEY = os.getenv("IDX_EDGE_API_KEY", "").strip()
+MAX_STALE_CALENDAR_DAYS = 10
 
 if not API_KEY:
     print("ERROR: GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
@@ -17,54 +21,62 @@ headers = {
 }
 
 success = 0
+fresh = 0
+today = date.today()
+freshness_cutoff = today - timedelta(days=MAX_STALE_CALENDAR_DAYS)
+
 for ticker in TICKERS:
     url = f"{BASE_URL}/api/history/{ticker}"
     try:
         response = requests.get(url, headers=headers, timeout=30)
         print(f"\n=== {ticker}: HTTP {response.status_code} ===")
-        if response.status_code != 200:
-            print("Request gagal; body:", response.text[:500])
+        response.raise_for_status()
+        payload = response.json()
+
+        rows = payload.get("rows") if isinstance(payload, dict) else None
+        if not isinstance(rows, list) or not rows:
+            print("ERROR: respons tidak memiliki array rows berisi data.")
             continue
 
-        try:
-            payload = response.json()
-        except ValueError:
-            print("ERROR: respons bukan JSON.")
+        frame = pd.DataFrame(rows)
+        if "date" not in frame.columns:
+            print("ERROR: respons tidak memiliki kolom date.")
             continue
 
-        if isinstance(payload, dict):
-            print("Top-level keys:", list(payload.keys()))
-            data = payload.get("data", payload)
-        else:
-            data = payload
-
-        rows = None
-        if isinstance(payload, dict) and isinstance(payload.get("rows"), list):
-            rows = payload["rows"]
-            print("Array field: rows")
-        elif isinstance(data, list):
-            rows = data
-        elif isinstance(data, dict):
-            for key in ("rows", "items", "history", "candles", "results", "data"):
-                if isinstance(data.get(key), list):
-                    rows = data[key]
-                    print("Array field:", key)
-                    break
-
-        if rows is None:
-            print("Struktur data belum dikenali. Contoh respons:", json.dumps(payload, ensure_ascii=False)[:1000])
+        dates = pd.to_datetime(frame["date"], errors="coerce").dropna()
+        if dates.empty:
+            print("ERROR: tidak ada tanggal candle yang valid.")
             continue
 
-        print("Jumlah bar:", len(rows))
-        if rows:
-            print("Kolom bar pertama:", list(rows[0].keys()) if isinstance(rows[0], dict) else type(rows[0]).__name__)
-            print("Contoh bar terakhir:", json.dumps(rows[-1], ensure_ascii=False)[:500])
-            success += 1
-        else:
-            print("Tidak ada data historis.")
-    except requests.RequestException as exc:
-        print(f"ERROR koneksi: {exc}")
+        oldest = dates.min().date()
+        latest = dates.max().date()
+        print(f"Jumlah bar: {len(rows)}")
+        print(f"Rentang tanggal data: {oldest} sampai {latest}")
 
-print(f"\nRingkasan: {success}/{len(TICKERS)} ticker mengembalikan bar data.")
-if success != len(TICKERS):
+        if latest < freshness_cutoff:
+            print(
+                f"STALE DATA: candle terbaru lebih lama dari "
+                f"{MAX_STALE_CALENDAR_DAYS} hari kalender "
+                f"(batas minimal {freshness_cutoff})."
+            )
+            continue
+
+        required = {"open", "high", "low", "close", "volume"}
+        missing = required.difference(frame.columns)
+        if missing:
+            print("ERROR: kolom OHLCV hilang:", ", ".join(sorted(missing)))
+            continue
+
+        print("Data OHLCV dan tanggal terbaru lolos pemeriksaan.")
+        success += 1
+        fresh += 1
+
+    except (requests.RequestException, ValueError, TypeError) as exc:
+        print(f"ERROR: {exc}")
+
+print(
+    f"\nRingkasan: {fresh}/{len(TICKERS)} ticker memiliki data "
+    f"OHLCV valid dan cukup baru (batas {MAX_STALE_CALENDAR_DAYS} hari)."
+)
+if fresh != len(TICKERS):
     sys.exit(1)
