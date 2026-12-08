@@ -1,6 +1,9 @@
 name: IDX Daily Bullish Scan
 
 on:
+  push:
+    branches:
+      - full-idx-upgrade-final
   workflow_dispatch:
     inputs:
       scan_tickers:
