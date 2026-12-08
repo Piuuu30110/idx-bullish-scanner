@@ -1,9 +1,6 @@
 name: Test IDX Edge API
 
 on:
-  push:
-    branches:
-      - full-idx-upgrade-final
   workflow_dispatch:
 
 jobs:
