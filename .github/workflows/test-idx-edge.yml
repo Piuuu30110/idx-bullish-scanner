@@ -1,0 +1,53 @@
+name: Test IDX Edge API
+
+on:
+  push:
+    branches:
+      - full-idx-upgrade-final
+  workflow_dispatch:
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install scanner dependencies
+        run: pip install -r requirements.txt
+      - name: Validate API data freshness
+        env:
+          IDX_EDGE_API_KEY: ${{ secrets.IDX_EDGE_API_KEY }}
+        run: python test_idx_edge_api.py
+      - name: Run scanner on five tickers only
+        env:
+          IDX_EDGE_API_KEY: ${{ secrets.IDX_EDGE_API_KEY }}
+          SCAN_TICKERS: "BBCA,BBRI,BMRI,TLKM,ASII"
+        run: python scanner.py
+      - name: Validate subset results
+        run: |
+          python - <<'PY'
+          import json
+          with open("results.json", encoding="utf-8") as f:
+              data = json.load(f)
+          expected = {"BBCA", "BBRI", "BMRI", "TLKM", "ASII"}
+          actual = {item["ticker"] for item in data.get("results", [])}
+          errors = data.get("errors", [])
+          print("Universe:", data.get("universe_source"))
+          print("Total:", data.get("total_tickers"))
+          print("Successful:", data.get("successful"))
+          print("Failed:", data.get("failed"))
+          print("Market data date:", data.get("market_data_date"))
+          print("Strong Bullish:", data.get("strong_bullish"))
+          print("Late Signal:", data.get("late_signal"))
+          print("Tickers:", ", ".join(sorted(actual)))
+          if data.get("total_tickers") != 5 or actual | {e["ticker"].replace(".JK", "") for e in errors} != expected:
+              raise SystemExit("Subset result tidak sesuai lima ticker yang diminta.")
+          if data.get("successful", 0) + data.get("failed", 0) != 5:
+              raise SystemExit("Jumlah sukses + gagal bukan 5.")
+          print("VALIDATION PASSED")
+          PY
