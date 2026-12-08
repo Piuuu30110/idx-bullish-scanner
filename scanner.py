@@ -1,13 +1,50 @@
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, time as dt_time
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-import yfinance as yf
+import requests
 
 WIB = ZoneInfo("Asia/Jakarta")
-NOW = datetime.now(WIB)
+MAX_WORKERS = 2
+TICKER_FILE = "tickers.txt"
+API_BASE_URL = "https://stock.arjum.com"
+API_KEY = __import__("os").getenv("IDX_EDGE_API_KEY", "").strip()
+REQUEST_GAP_SECONDS = 1.2
+
+
+def fetch_idx_tickers():
+    """Read the manually maintained IDX universe from tickers.txt."""
+    try:
+        with open(TICKER_FILE, "r", encoding="utf-8") as ticker_file:
+            raw_lines = ticker_file.read().splitlines()
+    except OSError as exc:
+        raise RuntimeError(f"Gagal membaca {TICKER_FILE}: {exc}") from exc
+
+    tickers = set()
+    invalid_lines = []
+
+    for line_number, raw in enumerate(raw_lines, 1):
+        code = raw.strip().upper()
+        if not code or code.startswith("#"):
+            continue
+        if code.endswith(".JK"):
+            code = code[:-3]
+        if 3 <= len(code) <= 5 and code.isalpha():
+            tickers.add(f"{code}.JK")
+        else:
+            invalid_lines.append(f"{line_number}:{raw}")
+
+    if not tickers:
+        raise RuntimeError(f"{TICKER_FILE} kosong atau tidak berisi kode saham valid.")
+
+    if invalid_lines:
+        print("Baris ticker diabaikan karena format tidak valid:", ", ".join(invalid_lines[:20]))
+
+    print(f"Daftar saham manual dimuat: {len(tickers)} ticker dari {TICKER_FILE}")
+    return sorted(tickers), f"manual file: {TICKER_FILE}"
 
 def calc_indicators(df):
     df = df.copy().dropna()
@@ -21,13 +58,16 @@ def calc_indicators(df):
     df["Signal"] = df["MACD"].ewm(span=7, adjust=False).mean()
 
     prev_close = close.shift(1)
-    tr = pd.concat([
-        high - low,
-        (high - prev_close).abs(),
-        (low - prev_close).abs()
-    ], axis=1).max(axis=1)
+    tr = pd.concat(
+        [
+            high - low,
+            (high - prev_close).abs(),
+            (low - prev_close).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
 
-    atr = tr.ewm(alpha=1/2, adjust=False, min_periods=2).mean()
+    atr = tr.ewm(alpha=1 / 2, adjust=False, min_periods=2).mean()
     hl2 = (high + low) / 2
     upper = hl2 + atr
     lower = hl2 - atr
@@ -41,17 +81,16 @@ def calc_indicators(df):
             direction.iloc[i] = False
             continue
 
-        prev_st = st.iloc[i-1]
-        prev_dir = direction.iloc[i-1]
+        prev_dir = direction.iloc[i - 1]
 
         if prev_dir:
-            lower.iloc[i] = max(lower.iloc[i], lower.iloc[i-1])
+            lower.iloc[i] = max(lower.iloc[i], lower.iloc[i - 1])
         else:
-            upper.iloc[i] = min(upper.iloc[i], upper.iloc[i-1])
+            upper.iloc[i] = min(upper.iloc[i], upper.iloc[i - 1])
 
-        if close.iloc[i] > upper.iloc[i-1]:
+        if close.iloc[i] > upper.iloc[i - 1]:
             direction.iloc[i] = True
-        elif close.iloc[i] < lower.iloc[i-1]:
+        elif close.iloc[i] < lower.iloc[i - 1]:
             direction.iloc[i] = False
         else:
             direction.iloc[i] = prev_dir
@@ -62,55 +101,93 @@ def calc_indicators(df):
     df["ST_Bullish"] = direction
     return df
 
-def scan_ticker(ticker):
-    for attempt in range(3):
-        try:
-            df = yf.download(
-                ticker, period="6mo", interval="1d",
-                auto_adjust=False, progress=False, threads=False
-            )
-            if df is not None and not df.empty:
-                break
-            time.sleep(2)
-        except Exception:
-            time.sleep(3)
-    else:
-        return None, "Download failed"
 
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_values(0)
+def fetch_history(ticker):
+    """Fetch daily OHLCV candles from IDX Edge PRO (one request per ticker)."""
+    if not API_KEY:
+        raise RuntimeError("GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
+
+    code = ticker.replace(".JK", "").strip().upper()
+    # Small delay reduces burst pressure on the free API tier.
+    time.sleep(REQUEST_GAP_SECONDS)
+    response = requests.get(
+        f"{API_BASE_URL}/api/history/{code}",
+        headers={"X-API-Key": API_KEY, "Accept": "application/json"},
+        timeout=30,
+    )
+    if response.status_code >= 400:
+        detail = (response.text or "").replace("\\n", " ").strip()[:180]
+        raise requests.HTTPError(
+            f"IDX Edge HTTP {response.status_code}: {detail}",
+            response=response,
+        )
+    payload = response.json()
+
+    rows = payload.get("rows") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Respons API tidak memiliki rows historis.")
+
+    df = pd.DataFrame(rows)
+    required_api = ["date", "open", "high", "low", "close", "volume"]
+    if not all(column in df.columns for column in required_api):
+        raise ValueError("Kolom tanggal/OHLCV tidak lengkap dari API.")
+
+    df = df[required_api].rename(
+        columns={
+            "open": "Open",
+            "high": "High",
+            "low": "Low",
+            "close": "Close",
+            "volume": "Volume",
+        }
+    )
+    df["Date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df.drop(columns=["date"]).set_index("Date")
+    for column in ["Open", "High", "Low", "Close", "Volume"]:
+        df[column] = pd.to_numeric(df[column], errors="coerce")
+    df = df.dropna().sort_index()
+    return df
+
+
+def scan_ticker(ticker):
+    try:
+        df = fetch_history(ticker)
+    except requests.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else "unknown"
+        return None, f"IDX Edge HTTP {status}"
+    except Exception as exc:
+        return None, f"IDX Edge: {exc}"
 
     required = ["Open", "High", "Low", "Close", "Volume"]
-    if not all(c in df.columns for c in required):
-        return None, "Missing OHLCV columns"
+    if not all(column in df.columns for column in required):
+        return None, "Kolom OHLCV tidak lengkap"
 
     df = df[required].dropna()
     if len(df) < 40:
-        return None, "Insufficient history"
+        return None, "Riwayat data kurang / tidak ada kuotasi aktif"
 
-    # Jangan gunakan candle hari ini sebelum 17:30 WIB.
+    now = datetime.now(WIB)
     latest_date = df.index[-1].date()
-    if latest_date == NOW.date() and NOW.time() < dt_time(17, 30):
+    if latest_date == now.date() and now.time() < dt_time(17, 30):
         df = df.iloc[:-1]
 
     if len(df) < 40:
-        return None, "Insufficient completed candles"
+        return None, "Candlestick harian selesai tidak mencukupi"
 
     df = calc_indicators(df)
     if len(df) < 4:
-        return None, "Insufficient indicator history"
+        return None, "Riwayat indikator tidak mencukupi"
 
     last = df.iloc[-1]
     prev = df.iloc[-2]
 
-    # MACD cross in any of the last 3 completed candles
     cross_recent = False
-    for i in range(len(df)-3, len(df)):
+    for i in range(len(df) - 3, len(df)):
         if i <= 0:
             continue
-        a = df["MACD"].iloc[i-1] - df["Signal"].iloc[i-1]
-        b = df["MACD"].iloc[i] - df["Signal"].iloc[i]
-        if a <= 0 and b > 0:
+        previous_gap = df["MACD"].iloc[i - 1] - df["Signal"].iloc[i - 1]
+        current_gap = df["MACD"].iloc[i] - df["Signal"].iloc[i]
+        if previous_gap <= 0 and current_gap > 0:
             cross_recent = True
 
     ema_up = last["EMA20"] > prev["EMA20"]
@@ -121,8 +198,12 @@ def scan_ticker(ticker):
     strong = price_above_ema and ema_up and macd_bull and cross_recent and st_bull
     late = price_above_ema and ema_up and macd_bull and st_bull and not cross_recent
 
-    status = "STRONG BULLISH SETUP" if strong else (
-        "BULLISH TREND — LATE SIGNAL" if late else "NOT QUALIFIED"
+    status = (
+        "STRONG BULLISH SETUP"
+        if strong
+        else "BULLISH TREND — LATE SIGNAL"
+        if late
+        else "NOT QUALIFIED"
     )
 
     result = {
@@ -138,51 +219,129 @@ def scan_ticker(ticker):
         "macd_bullish": bool(macd_bull),
         "macd_cross_recent": bool(cross_recent),
         "supertrend_bullish": bool(st_bull),
-        "status": status
+        "status": status,
     }
     return result, None
 
+
 def main():
-    with open("tickers.txt", encoding="utf-8") as f:
-        tickers = [x.strip() for x in f if x.strip()]
+    now = datetime.now(WIB)
+    tickers, universe_source = fetch_idx_tickers()
+    # Optional small-universe override for safe validation; normal daily scans use all tickers.txt.
+    import os
+    selected = os.getenv("SCAN_TICKERS", "").strip()
+    if selected:
+        requested = {item.strip().upper().replace(".JK", "") for item in selected.split(",") if item.strip()}
+        tickers = [ticker for ticker in tickers if ticker.replace(".JK", "") in requested]
+        if not tickers:
+            raise RuntimeError("SCAN_TICKERS tidak cocok dengan ticker di tickers.txt.")
+        universe_source = f"test subset: {selected}"
+    if not API_KEY:
+        raise RuntimeError("GitHub Secret IDX_EDGE_API_KEY belum tersedia.")
+    print(f"Universe dimuat: {len(tickers)} ticker dari {universe_source}")
+
+    import os
+    retry_failed_only = os.getenv("RETRY_FAILED_ONLY", "").strip().lower() in ("1", "true", "yes")
+    previous_results = {}
+    if retry_failed_only:
+        try:
+            with open("results.json", "r", encoding="utf-8") as previous_file:
+                previous_output = json.load(previous_file)
+            previous_results = {
+                item["ticker"]: item for item in previous_output.get("results", [])
+                if isinstance(item, dict) and item.get("ticker")
+            }
+            failed_before = [
+                item.get("ticker", "").strip().upper()
+                for item in previous_output.get("errors", [])
+                if isinstance(item, dict) and item.get("ticker")
+            ]
+            failed_before = [ticker if ticker.endswith(".JK") else f"{ticker}.JK" for ticker in failed_before]
+            if not failed_before:
+                raise RuntimeError("Tidak ada ticker gagal pada results.json untuk diulang.")
+            tickers = sorted(set(failed_before))
+            universe_source = f"retry failed only: {len(tickers)} ticker"
+            print(f"Mode retry aktif: hanya {len(tickers)} ticker yang sebelumnya gagal.")
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Gagal membaca hasil sebelumnya untuk retry: {exc}") from exc
 
     results, errors = [], []
-    for i, ticker in enumerate(tickers, 1):
-        print(f"[{i}/{len(tickers)}] Scanning {ticker}")
-        result, error = scan_ticker(ticker)
-        if result:
-            results.append(result)
-        else:
-            errors.append({"ticker": ticker, "error": error})
-        time.sleep(1)
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {
+            executor.submit(scan_ticker, ticker): ticker for ticker in tickers
+        }
+        for i, future in enumerate(as_completed(futures), 1):
+            ticker = futures[future]
+            try:
+                result, error = future.result()
+            except Exception as exc:
+                result, error = None, f"Unexpected error: {exc}"
 
-    success_rate = len(results) / max(len(tickers), 1)
-    if success_rate < 0.60:
-        print("ERROR: less than 60% fetched. Keeping old results.")
+            if result:
+                results.append(result)
+            else:
+                errors.append({"ticker": ticker, "error": error})
+
+            if i % 50 == 0 or i == len(tickers):
+                print(
+                    f"Progress: {i}/{len(tickers)} | "
+                    f"berhasil {len(results)} | gagal {len(errors)}"
+                )
+
+    if retry_failed_only:
+        # Preserve earlier successful scans; replace only tickers retried successfully.
+        merged = dict(previous_results)
+        for item in results:
+            merged[item["ticker"]] = item
+        results = list(merged.values())
+        # Keep only the prior failures that still failed during this retry.
+        still_failed = {item["ticker"]: item for item in errors}
+        errors = list(still_failed.values())
+        output_universe_count = int(previous_output.get("universe_count", len(results) + len(errors)))
+        output_total_tickers = int(previous_output.get("total_tickers", output_universe_count))
+    else:
+        output_universe_count = len(tickers)
+        output_total_tickers = len(tickers)
+
+    success_rate = len(results) / max(len(results) + len(errors), 1)
+    if success_rate < 0.50:
+        print("ERROR: kurang dari 50% data berhasil. Hasil lama dipertahankan.")
         raise SystemExit(1)
 
-    results.sort(key=lambda x: (
-        x["status"] == "STRONG BULLISH SETUP",
-        x["macd_cross_recent"],
-        x["change_pct"]
-    ), reverse=True)
+    results.sort(
+        key=lambda item: (
+            item["status"] == "STRONG BULLISH SETUP",
+            item["macd_cross_recent"],
+            item["change_pct"],
+        ),
+        reverse=True,
+    )
 
     output = {
-        "updated_at": NOW.isoformat(),
-        "market_data_date": max([r["date"] for r in results], default=""),
-        "total_tickers": len(tickers),
+        "updated_at": now.isoformat(),
+        "market_data_date": max((item["date"] for item in results), default=""),
+        "universe_source": universe_source,
+        "universe_fetched_at": now.isoformat(),
+        "universe_count": output_universe_count,
+        "total_tickers": output_total_tickers,
         "successful": len(results),
         "failed": len(errors),
-        "strong_bullish": sum(r["status"] == "STRONG BULLISH SETUP" for r in results),
-        "late_signal": sum(r["status"] == "BULLISH TREND — LATE SIGNAL" for r in results),
+        "strong_bullish": sum(
+            item["status"] == "STRONG BULLISH SETUP" for item in results
+        ),
+        "late_signal": sum(
+            item["status"] == "BULLISH TREND — LATE SIGNAL" for item in results
+        ),
         "results": results,
-        "errors": errors
+        "errors": errors,
     }
 
-    with open("results.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
+    with open("results.json", "w", encoding="utf-8") as output_file:
+        json.dump(output, output_file, indent=2, ensure_ascii=False)
 
-    print("Scan complete:", output["strong_bullish"], "bullish stocks")
+    print("Scan selesai:", output["strong_bullish"], "saham bullish")
+
 
 if __name__ == "__main__":
     main()
+    
