@@ -3,7 +3,6 @@ import os
 import sys
 from datetime import date, timedelta
 
-import pandas as pd
 import requests
 
 BASE_URL = "https://stock.arjum.com"
@@ -38,18 +37,23 @@ for ticker in TICKERS:
             print("ERROR: respons tidak memiliki array rows berisi data.")
             continue
 
-        frame = pd.DataFrame(rows)
-        if "date" not in frame.columns:
-            print("ERROR: respons tidak memiliki kolom date.")
+        if not all(isinstance(row, dict) and row.get("date") for row in rows):
+            print("ERROR: ada bar yang tidak memiliki tanggal.")
             continue
 
-        dates = pd.to_datetime(frame["date"], errors="coerce").dropna()
-        if dates.empty:
+        parsed_dates = []
+        for row in rows:
+            try:
+                parsed_dates.append(date.fromisoformat(str(row["date"])[:10]))
+            except ValueError:
+                continue
+
+        if not parsed_dates:
             print("ERROR: tidak ada tanggal candle yang valid.")
             continue
 
-        oldest = dates.min().date()
-        latest = dates.max().date()
+        oldest = min(parsed_dates)
+        latest = max(parsed_dates)
         print(f"Jumlah bar: {len(rows)}")
         print(f"Rentang tanggal data: {oldest} sampai {latest}")
 
@@ -62,7 +66,7 @@ for ticker in TICKERS:
             continue
 
         required = {"open", "high", "low", "close", "volume"}
-        missing = required.difference(frame.columns)
+        missing = required.difference(rows[0].keys())
         if missing:
             print("ERROR: kolom OHLCV hilang:", ", ".join(sorted(missing)))
             continue
